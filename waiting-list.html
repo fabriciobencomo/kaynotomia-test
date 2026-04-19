@@ -1,1124 +1,277 @@
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAYNOTOMIA — Contemporary Design</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Jost:wght@200;300;400;500;600&display=swap"
-        rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'k-black': '#000000', 'k-white': '#FFFFFF', 'k-gray': '#F4F3F1',
-                        'k-gray-mid': '#E8E6E2', 'k-text': '#1a1a1a', 'k-text-light': '#888880',
-                    },
-                    fontFamily: {
-                        'syncopate': ['Syncopate', 'sans-serif'],
-                        'futura': ['Jost', 'Futura', 'Century Gothic', 'Arial', 'Helvetica', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.8s ease-out forwards',
-                        'fade-up': 'fadeUp 1s ease-out forwards',
-                    },
-                    keyframes: {
-                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
-                        fadeUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-                    },
-                }
-            }
-        }
-    </script>
-    <style>
-        /* ── CSS VARIABLES ─────────────────────────── */
-        :root {
-            --bg: #ffffff;
-            --bg-subtle: #F4F3F1;
-            --bg-mid: #E8E6E2;
-            --text: #1a1a1a;
-            --text-light: #888880;
-            --text-muted: #aaaaaa;
-            --border: #E8E6E2;
-            --border-soft: #e0ded9;
-            --nav-bg: #ffffff;
-            --inv-bg: #000000;
-            --inv-text: #ffffff;
-            --swatch-ring: #000000;
-        }
+    .p {
+        min-height: 600px;
+        background: #fafaf8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 40px;
+        font-family: 'Josefin Sans', sans-serif;
+        position: relative;
+        overflow: hidden;
+    }
 
-        html.dark {
-            --bg: #0e0e0e;
-            --bg-subtle: #161616;
-            --bg-mid: #232323;
-            --text: #e8e6e2;
-            --text-light: #b0b0a6;
-            --text-muted: #787870;
-            --border: #2a2a2a;
-            --border-soft: #252525;
-            --nav-bg: #0e0e0e;
-            --inv-bg: #e8e6e2;
-            --inv-text: #0e0e0e;
-            --swatch-ring: #e8e6e2;
-        }
+    .p-line-h {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e8e6e1;
+    }
 
-        * {
-            font-family: 'Jost', 'Futura', 'Century Gothic', Arial, Helvetica, sans-serif;
-        }
+    .p-line-v {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: #e8e6e1;
+    }
 
-        body {
-            background: var(--bg);
-            color: var(--text);
-            transition: background 0.4s ease, color 0.4s ease;
-        }
+    .p-inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        text-align: center;
+    }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
+    .p-season {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        color: #aaa9a4;
+        margin-bottom: 20px;
+    }
 
-        ::-webkit-scrollbar-track {
-            background: var(--bg-subtle);
-        }
+    .p-h1 {
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 100;
+        font-size: clamp(28px, 6vw, 48px);
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+        color: #1a1a18;
+        line-height: 1.15;
+        margin-bottom: 6px;
+    }
 
-        ::-webkit-scrollbar-thumb {
-            background: var(--text-light);
-        }
+    .p-h1-bold {
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 300;
+        font-size: clamp(28px, 6vw, 48px);
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+        color: #1a1a18;
+        line-height: 1.15;
+        margin-bottom: 36px;
+    }
 
-        body {
-            scrollbar-width: thin;
-            scrollbar-color: var(--text-light) var(--bg-subtle);
-        }
+    .p-rule {
+        width: 1px;
+        height: 48px;
+        background: #c8c6c0;
+        margin: 0 auto 36px;
+    }
 
-        /* ── DARK TOGGLE ────────────────────────────── */
-        #darkToggle {
-            width: 36px;
-            height: 20px;
-            border-radius: 10px;
-            border: 1px solid var(--border-soft);
-            background: transparent;
-            cursor: pointer;
-            position: relative;
-            padding: 0;
-            flex-shrink: 0;
-        }
+    .p-sub {
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 200;
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #888884;
+        line-height: 2.2;
+        margin-bottom: 48px;
+        max-width: 340px;
+    }
 
-        #darkToggle::after {
-            content: '';
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--text-light);
-            transition: transform 0.3s ease, background 0.3s ease;
-        }
+    .p-form {
+        width: 100%;
+        max-width: 380px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 32px;
+    }
 
-        html.dark #darkToggle::after {
-            transform: translateX(16px);
-            background: var(--text);
-        }
+    .p-input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #c8c6c0;
+        padding: 14px 0;
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 200;
+        font-size: 12px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #1a1a18;
+        outline: none;
+        text-align: center;
+        transition: border-color 0.3s;
+        margin-bottom: 28px;
+    }
 
-        /* ── NAV ────────────────────────────────────── */
-        .nav-topbar {
-            border-bottom: 1px solid var(--border-soft);
-            background: var(--nav-bg);
-        }
+    .p-input::placeholder {
+        color: #b0afa9;
+        letter-spacing: 0.24em;
+    }
 
-        .nav-link {
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.26em;
-            text-transform: uppercase;
-            position: relative;
-            color: var(--text);
-            text-decoration: none;
-            transition: opacity 0.3s ease;
-        }
+    .p-input:focus {
+        border-color: #888;
+    }
 
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--text);
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+    .p-btn {
+        background: #1a1a18;
+        color: #fafaf8;
+        border: none;
+        padding: 16px 48px;
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 200;
+        font-size: 10px;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.3s, letter-spacing 0.3s;
+    }
 
-        .nav-link:hover::after {
-            width: 100%;
-        }
+    .p-btn:hover {
+        background: #333330;
+        letter-spacing: 0.5em;
+    }
 
-        .nav-link:hover {
-            opacity: 0.55;
-        }
+    .p-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
 
-        /* ── IMAGES ─────────────────────────────────── */
-        .image-hover-zoom {
-            overflow: hidden;
-        }
+    .p-success {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
 
-        .image-hover-zoom img {
-            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+    .p-success-serif {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 20px;
+        color: #1a1a18;
+        letter-spacing: 0.06em;
+    }
 
-        .image-hover-zoom:hover img {
-            transform: scale(1.04);
-        }
+    .p-success-mono {
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 200;
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #aaa;
+    }
 
-        /* ── SCROLL REVEAL ──────────────────────────── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-        }
+    .p-note {
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 200;
+        font-size: 9px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #bbb;
+        margin-top: 8px;
+    }
 
-        .reveal.active {
-            animation: fadeUp 1s ease-out forwards;
-        }
+    .p-roman {
+        position: absolute;
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        color: #d8d6d0;
+        pointer-events: none;
+        user-select: none;
+    }
 
-        /* ── LINK UNDERLINE ─────────────────────────── */
-        .link-underline {
-            position: relative;
-            display: inline-block;
-        }
-
-        .link-underline::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: currentColor;
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .link-underline:hover::after {
-            width: 100%;
-        }
-
-        /* ── TYPOGRAPHY SCALE ───────────────────────── */
-        /* Section eyebrow labels — small caps above headings */
-        .section-label {
-            font-size: 11px;
-            /* was 10px */
-            font-weight: 500;
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            color: var(--text-light);
+    @media (max-width: 480px) {
+        .p {
+            padding: 60px 24px;
         }
 
-        /* Main section headings */
-        .section-title {
-            font-family: 'Jost', Arial, sans-serif;
-            font-weight: 300;
-            letter-spacing: 0.16em;
-            /* slightly tighter for readability */
-            text-transform: uppercase;
-            line-height: 1.15;
-            color: var(--text);
-        }
-
-        /* Product card name */
-        .product-name {
-            font-size: 14px;
-            /* was 13px */
-            font-weight: 400;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text);
-        }
-
-        /* Price label below product name */
-        .collection-label {
-            font-size: 12px;
-            /* was 11px */
-            font-weight: 400;
+        .p-h1,
+        .p-h1-bold {
             letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--text-light);
         }
+    }
+</style>
 
-        /* Configurator step number */
-        .step-num {
-            font-size: 11px;
-            /* was 10px */
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            color: var(--text-muted);
-            flex-shrink: 0;
-            transition: color 0.3s;
-        }
+<div class="p">
 
-        .config-step.step-unlocked .step-num {
-            color: var(--text);
-        }
+    <div class="p-line-h" style="top:15%"></div>
+    <div class="p-line-h" style="bottom:15%"></div>
+    <div class="p-line-v" style="left:8%"></div>
+    <div class="p-line-v" style="right:8%"></div>
 
-        .config-step.step-done .step-num {
-            color: var(--text-muted);
-        }
+    <span class="p-roman" style="top:18%; left:10%; transform:rotate(-90deg) translateX(-50%)">I</span>
+    <span class="p-roman" style="bottom:18%; right:10%; transform:rotate(-90deg) translateX(50%)">II</span>
 
-        /* Configurator step heading */
-        .step-title {
-            font-size: 13px;
-            /* was 12px */
-            font-weight: 500;
-            letter-spacing: 0.26em;
-            text-transform: uppercase;
-            color: var(--text);
-        }
+    <div class="p-inner">
 
-        .config-step.step-done .step-title {
-            color: var(--text-muted);
-        }
+        <p class="p-season">Nueva colección, 2026</p>
 
-        /* Text option buttons (cord, hook, model) */
-        .text-option {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 24px;
-            /* slightly taller */
-            border: 1px solid var(--border);
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-size: 12px;
-            /* was 11px */
-            font-weight: 400;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--text);
-            background: var(--bg);
-            white-space: nowrap;
-        }
+        <h1 class="p-h1">Lista de</h1>
+        <h1 class="p-h1-bold">Espera</h1>
 
-        .text-option .opt-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: transparent;
-            border: 1px solid var(--border);
-            transition: all 0.25s ease;
-            flex-shrink: 0;
-        }
+        <div class="p-rule"></div>
 
-        .text-option:hover {
-            border-color: var(--text);
-        }
+        <p class="p-sub">
+            Piezas hechas a mano en edición&nbsp;limitada.<br>
+            Sé el primero en conocerlas.
+        </p>
 
-        .text-option.active {
-            border-color: var(--text);
-            background: var(--text);
-            color: var(--bg);
-        }
+        <div class="p-form">
+            <form id="pForm" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:0;">
+                <input class="p-input" id="pEmail" type="email" required placeholder="Correo electrónico"
+                    autocomplete="email" />
+                <button class="p-btn" type="submit" id="pBtn">Reservar mi lugar</button>
+            </form>
 
-        .text-option.active .opt-dot {
-            background: var(--bg);
-            border-color: var(--bg);
-        }
-
-        /* Swatch label */
-        .swatch-label {
-            font-size: 11px;
-            /* was 10px */
-            font-weight: 400;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            transition: color 0.2s;
-        }
-
-        .swatch-wrap.active .swatch-label {
-            color: var(--text);
-        }
-
-        /* Footer label */
-        .footer-label {
-            font-size: 11px;
-            /* was 10px */
-            font-weight: 400;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        /* Hero / CTA button */
-        .btn-luxury {
-            display: inline-block;
-            font-size: 12px;
-            /* was 11px */
-            font-weight: 400;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            padding: 17px 44px;
-            border: 1px solid var(--inv-text);
-            color: var(--inv-text);
-            background: transparent;
-            transition: all 0.35s ease;
-            cursor: pointer;
-        }
-
-        .btn-luxury:hover {
-            background: var(--inv-text);
-            color: var(--inv-bg);
-        }
-
-        .btn-luxury-dark {
-            border-color: var(--text);
-            color: var(--text);
-            background: transparent;
-        }
-
-        .btn-luxury-dark:hover {
-            background: var(--text);
-            color: var(--bg);
-        }
-
-        /* Swatch circles */
-        .swatch-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .swatch-circle {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 1.5px solid var(--border);
-            transition: all 0.25s ease;
-        }
-
-        .swatch-circle:hover {
-            transform: scale(1.08);
-        }
-
-        .swatch-circle.active {
-            box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--swatch-ring);
-            border-color: var(--swatch-ring);
-        }
-
-        .swatch-circle.swatch-white {
-            border-color: rgba(128, 128, 128, 0.4);
-        }
-
-        .swatch-circle.swatch-white.active {
-            box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #888;
-            border-color: #888;
-        }
-
-        /* ── PROGRESSIVE STEPS ──────────────────────── */
-        .config-step {
-            position: relative;
-            padding: 30px 0 30px 36px;
-            transition: opacity 0.5s ease;
-        }
-
-        .config-step::before {
-            content: '';
-            position: absolute;
-            left: 7px;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            background: var(--border);
-            transition: background 0.4s ease;
-        }
-
-        .config-step:last-of-type::before {
-            display: none;
-        }
-
-        .step-node {
-            position: absolute;
-            left: 0;
-            top: 32px;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.35s ease;
-            z-index: 1;
-        }
-
-        .step-node-inner {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: transparent;
-            transition: all 0.35s ease;
-        }
-
-        .config-step.step-unlocked .step-node {
-            border-color: var(--text);
-        }
-
-        .config-step.step-unlocked .step-node-inner {
-            background: var(--text);
-        }
-
-        .config-step.step-done .step-node {
-            background: var(--text);
-            border-color: var(--text);
-        }
-
-        .config-step.step-done::before {
-            background: var(--text);
-        }
-
-        .step-node-check {
-            display: none;
-        }
-
-        .config-step.step-done .step-node-inner {
-            display: none;
-        }
-
-        .config-step.step-done .step-node-check {
-            display: block;
-        }
-
-        .config-step.step-locked {
-            opacity: 0.3;
-            pointer-events: none;
-        }
-
-        .config-step.step-unlocked {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .step-header {
-            cursor: pointer;
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .step-body {
-            overflow: hidden;
-            max-height: 320px;
-            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
-            opacity: 1;
-        }
-
-        .step-body-hidden {
-            max-height: 0 !important;
-            opacity: 0;
-        }
-
-        /* ── FOOTER ─────────────────────────────────── */
-        @media (max-width: 900px) {
-            #configurator>div[style*="grid-template-columns"] {
-                grid-template-columns: 1fr !important;
-            }
-
-            #configurator>div[style*="grid-template-columns"]>div:first-child {
-                position: relative !important;
-                top: auto !important;
-                height: 60vw !important;
-                min-height: 300px;
-            }
-
-            #configurator>div[style*="grid-template-columns"]>div:last-child {
-                border-left: none !important;
-                border-top: 1px solid var(--border);
-                padding: 32px 24px 80px !important;
-            }
-        }
-
-        /* ── MODEL DESCRIPTION ──────────────────────── */
-        #modelDesc {
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-
-        #modelDesc.fading {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-
-        .model-desc-measurements {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-            margin-top: 24px;
-            border-top: 1px solid var(--border);
-            border-left: 1px solid var(--border);
-        }
-
-        .model-desc-measurements div {
-            padding: 16px 20px;
-            border-right: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        /* ── HERO ZOOM-IN ON LOAD ───────────────────── */
-        @keyframes heroZoom {
-            from {
-                transform: scale(1.12);
-            }
-
-            to {
-                transform: scale(1);
-            }
-        }
-
-        #heroImg {
-            animation: heroZoom 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            transform-origin: center center;
-        }
-
-        /* Hero text elements start at opacity:0 and animate in via animate-fade-up */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fade-up {
-            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        /* ── NAV STATES ─────────────────────────────── */
-        /* Default: fully transparent over hero */
-        nav.nav-topbar {
-            background: transparent !important;
-            border-bottom-color: transparent !important;
-        }
-
-        /* The announcement bar inside nav — hidden when transparent */
-        nav.nav-topbar .nav-announcement {
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        /* When scrolled past hero: solid bg */
-        nav.nav-topbar.nav-solid {
-            background: var(--nav-bg) !important;
-            border-bottom-color: var(--border-soft) !important;
-        }
-
-        nav.nav-topbar.nav-solid .nav-announcement {
-            opacity: 1;
-        }
-
-        /* Nav links: always white over hero, switch to var(--text) when solid */
-        nav.nav-topbar .nav-link,
-        nav.nav-topbar .nav-logo,
-        nav.nav-topbar .nav-icon {
-            color: #fff !important;
-            transition: color 0.4s ease, opacity 0.3s ease;
-        }
-
-        nav.nav-topbar.nav-solid .nav-link,
-        nav.nav-topbar.nav-solid .nav-logo,
-        nav.nav-topbar.nav-solid .nav-icon {
-            color: var(--text) !important;
-        }
-
-        /* Dark toggle pill border adapts too */
-        nav.nav-topbar #darkToggle {
-            border-color: rgba(255, 255, 255, 0.4);
-        }
-
-        nav.nav-topbar #darkToggle::after {
-            background: rgba(255, 255, 255, 0.7);
-        }
-
-        nav.nav-topbar.nav-solid #darkToggle {
-            border-color: var(--border-soft);
-        }
-
-        nav.nav-topbar.nav-solid #darkToggle::after {
-            background: var(--text-light);
-        }
-
-        html.dark nav.nav-topbar.nav-solid #darkToggle::after {
-            background: var(--text);
-        }
-    </style>
-</head>
-
-<body class="font-futura antialiased" style="background:var(--bg);color:var(--text);">
-
-    <!-- ═══ NAV ═════════════════════════════════════ -->
-    <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 nav-topbar"
-        style="transition:background 0.5s ease,border-color 0.5s ease;">
-        <div class="nav-announcement py-2 hidden lg:block" style="border-bottom:1px solid var(--border);">
-            <p class="text-center" style="font-size:11px;letter-spacing:0.22em;color:var(--text-light);">FREE SHIPPING
-                ON ORDERS OVER €200</p>
-        </div>
-        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
-            <div class="flex items-center justify-between" style="height:72px;">
-                <div class="hidden lg:flex items-center gap-10">
-                    <a href="#collections" class="nav-link">Collections</a>
-                    <a href="configurador.html" class="nav-link">Personalize</a>
-                </div>
-                <a href="#"
-                    class="nav-logo font-syncopate font-bold tracking-widest hover:opacity-60 transition-opacity absolute left-1/2 -translate-x-1/2"
-                    style="font-size:13px;letter-spacing:0.3em;">KAYNOTOMIA</a>
-                <div class="hidden lg:flex items-center gap-10">
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#contact" class="nav-link">Contact</a>
-                    <div class="flex items-center gap-5 ml-4">
-                        <button class="nav-icon hover:opacity-50 transition-opacity">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </button>
-                        <button class="nav-icon hover:opacity-50 transition-opacity">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                            </svg>
-                        </button>
-                        <button id="darkToggle" aria-label="Toggle dark mode"></button>
-                    </div>
-                </div>
-                <a href="#" class="nav-logo lg:hidden font-syncopate font-bold"
-                    style="font-size:11px;letter-spacing:0.28em;">KAYNOTOMIA</a>
-                <button class="nav-icon lg:hidden hover:opacity-50 transition-opacity" id="mobileMenuBtn">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
+            <div class="p-success" id="pSuccess">
+                <p class="p-success-serif">Perfecto, te tenemos en cuenta.</p>
+                <p class="p-success-mono">Te avisamos antes del lanzamiento</p>
             </div>
         </div>
-        <div id="mobileMenu" class="hidden lg:hidden border-t"
-            style="background:var(--nav-bg);border-color:var(--border);">
-            <div class="px-6 py-10 space-y-7">
-                <a href="#collections" class="block nav-link" style="font-size:13px;">Collections</a>
-                <a href="configurador.html" class="block nav-link" style="font-size:13px;">Personalize</a>
-                <a href="#about" class="block nav-link" style="font-size:13px;">About</a>
-                <a href="#contact" class="block nav-link" style="font-size:13px;">Contact</a>
-            </div>
-        </div>
-    </nav>
 
-    <!-- ═══ HERO ═════════════════════════════════════ -->
-    <section class="relative h-screen flex items-center justify-center overflow-hidden"
-        style="background:var(--bg-subtle);">
-        <div class="absolute inset-0 overflow-hidden">
-            <img id="heroImg" src="assets/images/hero.webp" alt="KAYNOTOMIA Hero"
-                class="w-full h-full object-cover object-center">
-        </div>
-        <div class="absolute inset-0 bg-black/30"></div>
-        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
-            <p class="mb-6 animate-fade-up"
-                style="font-size:12px;letter-spacing:0.38em;color:rgba(255,255,255,0.85);font-weight:500;text-transform:uppercase;animation-delay:0.3s;opacity:0;">
-                Nueva Colección 2026
-            </p>
-            <h1 class="section-title text-4xl md:text-6xl lg:text-7xl text-white mb-8 animate-fade-up"
-                style="font-weight:200;animation-delay:0.5s;letter-spacing:0.2em;opacity:0;">
-                DESIGN BEYOND<br>CONVENTION
-            </h1>
-            <p class="text-white/80 mb-10 max-w-lg mx-auto animate-fade-up"
-                style="font-size:15px;font-weight:300;letter-spacing:0.07em;line-height:2;animation-delay:0.7s;opacity:0;">
-                Arquitectura escultural. Materiales innovadores.<br>Personalización infinita.
-            </p>
-            <a href="configurador.html" class="btn-luxury animate-fade-up" style="animation-delay:0.9s;opacity:0;">Crear
-                Mi Bolso</a>
-        </div>
-    </section>
+        <p class="p-note">Sin spam &nbsp;·&nbsp; Un solo aviso</p>
 
-    <!-- ═══ TEXT + IMAGE SPLIT ═══════════════════════ -->
-    <section class="py-24 lg:py-36" style="background:var(--bg);">
-        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
-            <div class="grid lg:grid-cols-2 gap-16 lg:gap-28 items-center">
-                <div class="reveal">
-                    <span class="section-label block mb-5">Nueva Colección 2026</span>
-                    <h2 class="section-title mb-7" style="font-size:clamp(1.8rem,4vw,3.2rem);font-weight:300;">
-                        Innovación<br>en cada detalle
-                    </h2>
-                    <p class="mb-9 leading-loose"
-                        style="font-size:16px;font-weight:300;color:var(--text-light);letter-spacing:0.03em;line-height:2;max-width:420px;">
-                        Cada pieza KAYNOTOMIA fusiona diseño arquitectónico con materiales de vanguardia. Creamos bolsos
-                        que trascienden la funcionalidad para convertirse en obras de arte portables.
-                    </p>
-                    <a href="#collections" class="link-underline"
-                        style="font-size:12px;font-weight:500;letter-spacing:0.26em;text-transform:uppercase;color:var(--text);">
-                        Explorar Colección &nbsp;→
-                    </a>
-                </div>
-                <div class="reveal image-hover-zoom" style="animation-delay:0.2s;">
-                    <img src="assets/images/BOLSO%20GRIS%20TEST%205_5.JPG" alt="KAYNOTOMIA Product"
-                        class="w-full h-auto">
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
+</div>
 
-    <!-- ═══ COLLECTIONS ═══════════════════════════════ -->
-    <section id="collections" class="py-24 lg:py-36" style="background:var(--bg-subtle);">
-        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
-            <div class="text-center mb-16 reveal">
-                <span class="section-label block mb-5">Colecciones</span>
-                <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.2rem);font-weight:300;">Nuestra Línea</h2>
-            </div>
-            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-                <div class="reveal group cursor-pointer">
-                    <div class="image-hover-zoom mb-5 aspect-[3/4]" style="background:var(--bg-subtle);">
-                        <img src="assets/images/BOLSO%20GRIS%20TEST%205_1.JPG" alt="Negro"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <h3 class="product-name mb-2 group-hover:opacity-50 transition-opacity">Negro</h3>
-                    <p class="collection-label">Desde €180</p>
-                </div>
-                <div class="reveal group cursor-pointer" style="animation-delay:0.15s;">
-                    <div class="image-hover-zoom mb-5 aspect-[3/4]" style="background:var(--bg-subtle);">
-                        <img src="assets/images/BOLSO%20GRIS%20TEST%205_2.JPG" alt="Gris"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <h3 class="product-name mb-2 group-hover:opacity-50 transition-opacity">Gris</h3>
-                    <p class="collection-label">Desde €180</p>
-                </div>
-                <div class="reveal group cursor-pointer" style="animation-delay:0.3s;">
-                    <div class="image-hover-zoom mb-5 aspect-[3/4]" style="background:var(--bg-subtle);">
-                        <img src="assets/images/BOLSO%20GRIS%20TEST%205.JPG" alt="Blanco"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <h3 class="product-name mb-2 group-hover:opacity-50 transition-opacity">Blanco</h3>
-                    <p class="collection-label">Desde €180</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ═══ FOOTER ════════════════════════════════════ -->
-    <footer class="py-16 lg:py-24" style="background:var(--inv-bg);color:var(--inv-text);">
-        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-                <div>
-                    <h3 class="font-syncopate font-bold tracking-widest mb-6"
-                        style="font-size:12px;color:var(--inv-text);">KAYNOTOMIA</h3>
-                    <p
-                        style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.75);line-height:2.1;letter-spacing:0.03em;">
-                        Innovación en diseño.<br>Arquitectura escultural.<br>Personalización sin límites.
-                    </p>
-                </div>
-                <div>
-                    <h4 class="footer-label mb-6" style="color:rgba(255,255,255,0.5);">Shop</h4>
-                    <ul class="space-y-4" style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.75);">
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Colección</a></li>
-                        <li><a href="configurador.html" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Personalizar</a></li>
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Accesorios</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-label mb-6" style="color:rgba(255,255,255,0.5);">Info</h4>
-                    <ul class="space-y-4" style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.75);">
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Sobre Nosotros</a></li>
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Materiales</a></li>
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Envíos</a></li>
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Devoluciones</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-label mb-6" style="color:rgba(255,255,255,0.5);">Connect</h4>
-                    <ul class="space-y-4" style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.75);">
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Instagram</a></li>
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">Email</a></li>
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
-                                style="letter-spacing:0.04em;">WhatsApp</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="pt-8 text-center" style="border-top:1px solid rgba(128,128,128,0.2);">
-                <p class="footer-label">© 2026 KAYNOTOMIA — Design Beyond Convention</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        const config = {
-            models: [
-                {
-                    id: 'negro', name: 'Negro', price: 180,
-                    img: 'assets/images/BOLSO%20GRIS%20TEST%205_1.JPG',
-                    descLabel: 'Nimbus',
-                    descTitle: 'Nimbus',
-                    descBody: 'Nimbus es la pieza más alineada con el concepto. Su nombre proviene de las nubes oscuras que anuncian lluvia, y su diseño se inspira en las formas simples de las nubes presentes en los dibujos infantiles. El saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.',
-                },
-                {
-                    id: 'gris', name: 'Gris', price: 180,
-                    img: 'assets/images/BOLSO%20GRIS%20TEST%205_2.JPG',
-                    descLabel: 'Nimbus Grey',
-                    descTitle: 'Nimbus Grey',
-                    descBody: 'Nimbus Grey debe su nombre a los cumulonimbus, las nubes oscuras que anuncian precipitación. Su diseño se inspira en las formas simples de las nubes presentes en los dibujos infantiles. El saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.',
-                },
-                {
-                    id: 'blanco', name: 'Blanco', price: 180,
-                    img: 'assets/images/BOLSO%20GRIS%20TEST%205.JPG',
-                    descLabel: 'Nimbus Triple White',
-                    descTitle: 'Nimbus Triple White',
-                    descBody: 'La Nimbus Triple White cuenta con un case blanco y un llavero a juego. Aunque el saco de terciopelo es intercambiable, la combinación original fue pensada para lograr un diseño completamente blanco. El saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.',
-                },
-            ],
-            sacks: [
-                { id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_10.JPG' },
-                { id: 'blanco', name: 'Blanco', hex: '#F5F5F0', img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' }
-            ],
-            cords: [
-                { id: 'cotton', name: 'Algodón', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' },
-                { id: 'steel', name: 'Acero', mod: 10, img: 'assets/images/BOLSO%20GRIS%20TEST%205_3.JPG' }
-            ],
-            templates: [
-                { id: 'blanco', name: 'Blanco', hex: '#F0EEE9', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
-                { id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
-                { id: 'burdeos', name: 'Burdeos', hex: '#7A2035', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
-                { id: 'lila', name: 'Lila', hex: '#A98EC8', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' }
-            ],
-            hooks: [
-                { id: 'light', name: 'Metal Claro', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_6.JPG' },
-                { id: 'dark', name: 'Metal Oscuro', mod: 5, img: 'assets/images/BOLSO%20GRIS%20TEST%205_4.JPG' }
-            ]
-        };
-        const STEP_ORDER = ['model', 'sack', 'cord', 'template', 'hook'];
-        let state = { model: null, sack: null, cord: null, template: null, hook: null };
-        let completed = new Set();
-        let previewTimer;
-
-        const imgBgMap = {
-            'BOLSO%20GRIS%20TEST%205_1.JPG': '#1f1f1f',
-            'BOLSO%20GRIS%20TEST%205_2.JPG': '#c9ccd0',
-            'BOLSO%20GRIS%20TEST%205.JPG': '#dcdcdc',
-            'BOLSO%20GRIS%20TEST%205_10.JPG': '#1c1c1c',
-            'BOLSO%20GRIS%20TEST%205_11.JPG': '#e0ddd8',
-            'BOLSO%20GRIS%20TEST%205_3.JPG': '#c8ccd0',
-            'BOLSO%20GRIS%20TEST%205_9.JPG': '#d6d3cf',
-            'BOLSO%20GRIS%20TEST%205_6.JPG': '#d4d6d9',
-            'BOLSO%20GRIS%20TEST%205_4.JPG': '#1a1a1a',
-        };
-
-        function updateImageBg(src) {
-            const wrap = document.getElementById('imagePanelWrap');
-            if (!wrap) return;
-            wrap.style.background = imgBgMap[src.split('/').pop()] || '#d0d2d4';
+<script>
+    document.getElementById('pForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = document.getElementById('pEmail').value.trim();
+        const btn = document.getElementById('pBtn');
+        if (!email) return;
+        btn.disabled = true;
+        btn.textContent = '...';
+        await new Promise(r => setTimeout(r, 700));
+        this.style.display = 'none';
+        const s = document.getElementById('pSuccess');
+        s.style.display = 'flex';
+        const emails = JSON.parse(localStorage.getItem('kyn_wl_emails') || '[]');
+        if (!emails.includes(email)) {
+            emails.push(email);
+            localStorage.setItem('kyn_wl_emails', JSON.stringify(emails));
+            localStorage.setItem('kyn_wl_count', (parseInt(localStorage.getItem('kyn_wl_count') || '0') + 1));
         }
-
-        // ── MODEL DESCRIPTION ─────────────────────────
-        function updateDescription(model) {
-            const desc = document.getElementById('modelDesc');
-            if (!desc || !model) return;
-            // Fade out
-            desc.classList.add('fading');
-            setTimeout(() => {
-                document.getElementById('descLabel').textContent = model.descLabel || '';
-                document.getElementById('descTitle').textContent = model.descTitle || '';
-                document.getElementById('descBody').textContent = model.descBody || '';
-                // Fade in
-                desc.classList.remove('fading');
-            }, 350);
-        }
-
-        function setPreview(src, fade = true) {
-            const el = document.getElementById('configPreview');
-            if ((el.getAttribute('src') || '') === src) return;
-            updateImageBg(src);
-            if (fade) {
-                el.style.opacity = '0';
-                clearTimeout(previewTimer);
-                previewTimer = setTimeout(() => { el.src = src; el.style.opacity = '1'; }, 280);
-            } else { el.src = src; el.style.opacity = '1'; }
-        }
-
-        function showHover(src) {
-            const h = document.getElementById('configHover');
-            if (!src) { h.style.opacity = '0'; return; }
-            h.src = src; updateImageBg(src);
-            h.onload = () => { h.style.opacity = '1'; };
-            if (h.complete && h.naturalWidth) h.style.opacity = '1';
-        }
-        function hideHover() {
-            document.getElementById('configHover').style.opacity = '0';
-            const p = document.getElementById('configPreview');
-            if (p.src) updateImageBg(p.getAttribute('src'));
-        }
-
-        function unlockStep(stepId) {
-            const el = document.getElementById('step-' + stepId);
-            if (!el) return;
-            el.classList.remove('step-locked'); el.classList.add('step-unlocked');
-            const body = document.getElementById('body-' + stepId);
-            if (body) requestAnimationFrame(() => body.classList.remove('step-body-hidden'));
-        }
-        function collapseStep(stepId) {
-            const body = document.getElementById('body-' + stepId);
-            if (body) body.classList.add('step-body-hidden');
-        }
-        function markDone(stepId) {
-            const el = document.getElementById('step-' + stepId);
-            if (el) el.classList.add('step-done');
-            completed.add(stepId);
-        }
-
-        function updateLabels() {
-            const price = config.models[0].price + (state.cord ? state.cord.mod : 0) + (state.hook ? state.hook.mod : 0);
-            document.getElementById('configPrice').textContent = '€' + price;
-            const labels = [
-                state.model ? state.model.name : null,
-                state.sack ? 'Saco ' + state.sack.name : null,
-                state.cord ? 'Cuerda ' + state.cord.name : null,
-                state.template ? 'Plantilla ' + state.template.name : null,
-                state.hook ? 'Ganchos ' + state.hook.name : null,
-            ].filter(Boolean);
-            document.getElementById('configName').textContent = (labels[labels.length - 1] || '').toUpperCase();
-        }
-
-        function choose(type, id) {
-            const key = { sack: 'sacks', cord: 'cords', template: 'templates', hook: 'hooks', model: 'models' }[type];
-            const item = config[key].find(x => x.id === id);
-            if (!item) return;
-            state[type] = item;
-            if (item.img) setPreview(item.img);
-
-            // Update model description when model changes
-            if (type === 'model') updateDescription(item);
-            markDone(type); collapseStep(type);
-            const idx = STEP_ORDER.indexOf(type);
-            if (idx < STEP_ORDER.length - 1) {
-                const next = STEP_ORDER[idx + 1];
-                unlockStep(next);
-                setTimeout(() => {
-                    const nextEl = document.getElementById('step-' + next);
-                    if (nextEl) nextEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }, 350);
-            }
-            if (completed.size === STEP_ORDER.length) {
-                const wrap = document.getElementById('addToCartWrap');
-                wrap.style.opacity = '1'; wrap.style.transform = 'translateY(0)'; wrap.style.pointerEvents = 'auto';
-            }
-            render(); updateLabels();
-        }
-
-        function render() {
-            document.getElementById('modelOptions').innerHTML = config.models.map(m => `
-                <button class="text-option ${state.model && state.model.id === m.id ? 'active' : ''}" data-type="model" data-id="${m.id}" data-img="${m.img}">
-                    <span class="opt-dot"></span>${m.name}
-                </button>`).join('');
-            document.getElementById('sackColors').innerHTML = config.sacks.map(s => `
-                <div class="swatch-wrap ${state.sack && state.sack.id === s.id ? 'active' : ''}" data-type="sack" data-id="${s.id}" data-img="${s.img}">
-                    <div class="swatch-circle ${s.id === 'blanco' ? 'swatch-white' : ''} ${state.sack && state.sack.id === s.id ? 'active' : ''}" style="background:${s.hex};"></div>
-                    <span class="swatch-label">${s.name}</span>
-                </div>`).join('');
-            document.getElementById('cordOptions').innerHTML = config.cords.map(c => `
-                <button class="text-option ${state.cord && state.cord.id === c.id ? 'active' : ''}" data-type="cord" data-id="${c.id}" data-img="${c.img}">
-                    <span class="opt-dot"></span>${c.name}${c.mod > 0 ? ' <span style="font-size:10px;opacity:0.6;">+€' + c.mod + '</span>' : ''}
-                </button>`).join('');
-            document.getElementById('templateColors').innerHTML = config.templates.map(t => `
-                <div class="swatch-wrap ${state.template && state.template.id === t.id ? 'active' : ''}" data-type="template" data-id="${t.id}" data-img="${t.img}">
-                    <div class="swatch-circle ${t.id === 'blanco' ? 'swatch-white' : ''} ${state.template && state.template.id === t.id ? 'active' : ''}" style="background:${t.hex};"></div>
-                    <span class="swatch-label">${t.name}</span>
-                </div>`).join('');
-            document.getElementById('hookOptions').innerHTML = config.hooks.map(h => `
-                <button class="text-option ${state.hook && state.hook.id === h.id ? 'active' : ''}" data-type="hook" data-id="${h.id}" data-img="${h.img}">
-                    <span class="opt-dot"></span>${h.name}${h.mod > 0 ? ' <span style="font-size:10px;opacity:0.6;">+€' + h.mod + '</span>' : ''}
-                </button>`).join('');
-        }
-
-        document.addEventListener('click', e => {
-            const header = e.target.closest('[data-toggle]');
-            if (header) {
-                const stepId = header.dataset.toggle;
-                const el = document.getElementById('step-' + stepId);
-                if (el && el.classList.contains('step-unlocked')) {
-                    const body = document.getElementById('body-' + stepId);
-                    if (body) body.classList.toggle('step-body-hidden');
-                }
-                return;
-            }
-            const el = e.target.closest('[data-type]');
-            if (!el) return;
-            choose(el.dataset.type, el.dataset.id);
-        });
-
-        document.addEventListener('mouseover', e => {
-            const el = e.target.closest('[data-type][data-img]');
-            if (el && el.dataset.img) showHover(el.dataset.img);
-        });
-        document.addEventListener('mouseout', e => {
-            if (e.target.closest('[data-type][data-img]')) hideHover();
-        });
-
-        document.getElementById('addToCartBtn').addEventListener('click', () => {
-            const p = config.models[0].price + (state.cord ? state.cord.mod : 0) + (state.hook ? state.hook.mod : 0);
-            alert(`¡Añadido al carrito!\n\nModelo: ${state.model?.name || '—'}\nSaco: ${state.sack?.name || '—'}\nCuerda: ${state.cord?.name || '—'}\nPlantilla: ${state.template?.name || '—'}\nGanchos: ${state.hook?.name || '—'}\n\nTotal: €${p}`);
-        });
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
-        });
-
-        // ── NAV: transparent → solid on scroll ────────
-        const mainNav = document.getElementById('mainNav');
-        const heroSection = document.querySelector('section');
-
-        function updateNav() {
-            const heroBottom = heroSection.getBoundingClientRect().bottom;
-            if (heroBottom <= 0) {
-                mainNav.classList.add('nav-solid');
-            } else {
-                mainNav.classList.remove('nav-solid');
-            }
-        }
-        window.addEventListener('scroll', updateNav, { passive: true });
-        updateNav(); // run on load
-
-        const revealOnScroll = () => {
-            document.querySelectorAll('.reveal').forEach(el => {
-                if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('active');
-            });
-        };
-        window.addEventListener('scroll', revealOnScroll);
-        window.addEventListener('load', revealOnScroll);
-
-        render();
-        updateImageBg('assets/images/BOLSO%20GRIS%20TEST%205_1.JPG');
-        updateDescription(config.models[0]); // init with Negro
-
-        const html = document.documentElement;
-        const toggleBtn = document.getElementById('darkToggle');
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) html.classList.add('dark');
-        toggleBtn.addEventListener('click', () => {
-            html.classList.toggle('dark');
-            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-        });
-        const saved = localStorage.getItem('theme');
-        if (saved === 'dark') html.classList.add('dark');
-        if (saved === 'light') html.classList.remove('dark');
-    </script>
-</body>
-
-</html>
+    });
+</script>
