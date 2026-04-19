@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAYNOTOMIA — Contemporary Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Jost:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'syncopate': ['Syncopate', 'sans-serif'],
+                        'futura': ['Jost', 'Futura', 'Century Gothic', 'Arial', 'Helvetica', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ── VARIABLES ──────────────────────────────── */
+        :root {
+            --bg: #fff;
+            --bg-subtle: #F4F3F1;
+            --bg-mid: #E8E6E2;
+            --text: #1a1a1a;
+            --text-light: #888880;
+            --text-muted: #aaaaaa;
+            --border: #E8E6E2;
+            --border-soft: #e0ded9;
+            --nav-bg: #fff;
+            --inv-bg: #000;
+            --inv-text: #fff;
+            --swatch-ring: #000;
+        }
+
+        html.dark {
+            --bg: #0e0e0e;
+            --bg-subtle: #161616;
+            --bg-mid: #232323;
+            --text: #e8e6e2;
+            --text-light: #b0b0a6;
+            --text-muted: #787870;
+            --border: #2a2a2a;
+            --border-soft: #252525;
+            --nav-bg: #0e0e0e;
+            --inv-bg: #e8e6e2;
+            --inv-text: #0e0e0e;
+            --swatch-ring: #e8e6e2;
+        }
+
+        * {
+            font-family: 'Jost', 'Futura', 'Century Gothic', Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: background .4s, color .4s;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-subtle);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-light);
+        }
+
+        body {
+            scrollbar-width: thin;
+            scrollbar-color: var(--text-light) var(--bg-subtle);
+        }
+
+        /* ── DARK TOGGLE ──────────────────────────── */
+        #darkToggle {
+            width: 36px;
+            height: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            padding: 0;
+            flex-shrink: 0;
+            transition: border-color .3s;
+        }
+
+        #darkToggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text-light);
+            transition: transform .3s, background .3s;
+        }
+
+        html.dark #darkToggle::after {
+            transform: translateX(16px);
+            background: var(--text);
+        }
+
+        /* ── NAV ──────────────────────────────────── */
+        #mainNav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transition: background .5s, border-color .5s;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+        }
+
+        #mainNav.nav-solid {
+            background: var(--nav-bg);
+            border-bottom-color: var(--border-soft);
+        }
+
+        #mainNav .nav-announcement {
+            opacity: 0;
+            transition: opacity .4s;
+        }
+
+        #mainNav.nav-solid .nav-announcement {
+            opacity: 1;
+        }
+
+        .nav-link {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #fff;
+            position: relative;
+            transition: opacity .3s;
+        }
+
+        #mainNav.nav-solid .nav-link {
+            color: var(--text);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width .4s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            opacity: .55;
+        }
+
+        .nav-logo {
+            color: #fff;
+            transition: color .5s;
+            font-size: 13px;
+            letter-spacing: .3em;
+        }
+
+        #mainNav.nav-solid .nav-logo {
+            color: var(--text);
+        }
+
+        .nav-icon {
+            color: #fff;
+            transition: color .5s;
+        }
+
+        #mainNav.nav-solid .nav-icon {
+            color: var(--text);
+        }
+
+        #mainNav #darkToggle {
+            border-color: rgba(255, 255, 255, .35);
+        }
+
+        #mainNav #darkToggle::after {
+            background: rgba(255, 255, 255, .7);
+        }
+
+        #mainNav.nav-solid #darkToggle {
+            border-color: var(--border-soft);
+        }
+
+        #mainNav.nav-solid #darkToggle::after {
+            background: var(--text-light);
+        }
+
+        html.dark #mainNav.nav-solid #darkToggle::after {
+            background: var(--text);
+        }
+
+        /* ── HERO ZOOM ────────────────────────────── */
+        @keyframes heroZoom {
+            from {
+                transform: scale(1.12);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        #heroImg {
+            animation: heroZoom 2.2s cubic-bezier(.16, 1, .3, 1) both;
+            transform-origin: center center;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 1s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        /* ── IMAGES ───────────────────────────────── */
+        .image-hover-zoom {
+            overflow: hidden;
+        }
+
+        .image-hover-zoom img {
+            transition: transform .9s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .image-hover-zoom:hover img {
+            transform: scale(1.04);
+        }
+
+        /* ── SCROLL REVEAL ────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .reveal.active {
+            animation: fadeUp 1s ease-out forwards;
+        }
+
+        /* ── LINK UNDERLINE ───────────────────────── */
+        .link-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width .4s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .link-underline:hover::after {
+            width: 100%;
+        }
+
+        /* ── TYPOGRAPHY ───────────────────────────── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        .section-title {
+            font-weight: 300;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            line-height: 1.15;
+            color: var(--text);
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .collection-label {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* ── BUTTONS ──────────────────────────────── */
+        .btn-luxury {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            padding: 17px 44px;
+            border: 1px solid var(--inv-text);
+            color: var(--inv-text);
+            background: transparent;
+            transition: all .35s;
+            cursor: pointer;
+        }
+
+        .btn-luxury:hover {
+            background: var(--inv-text);
+            color: var(--inv-bg);
+        }
+
+        .btn-luxury-dark {
+            border-color: var(--text);
+            color: var(--text);
+            background: transparent;
+        }
+
+        .btn-luxury-dark:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        /* ── CONFIGURATOR ─────────────────────────── */
+        /* Text options (model / cord / hook) */
+        .text-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all .25s;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--text);
+            background: var(--bg);
+            white-space: nowrap;
+        }
+
+        .text-option .opt-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: transparent;
+            border: 1px solid var(--border);
+            transition: all .25s;
+            flex-shrink: 0;
+        }
+
+        .text-option:hover {
+            border-color: var(--text);
+        }
+
+        .text-option.active {
+            border-color: var(--text);
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .text-option.active .opt-dot {
+            background: var(--bg);
+            border-color: var(--bg);
+        }
+
+        /* Swatch circles */
+        .swatch-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .swatch-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            transition: all .25s;
+        }
+
+        .swatch-circle:hover {
+            transform: scale(1.08);
+        }
+
+        .swatch-circle.active {
+            box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--swatch-ring);
+            border-color: var(--swatch-ring);
+        }
+
+        .swatch-circle.swatch-white {
+            border-color: rgba(128, 128, 128, .4);
+        }
+
+        .swatch-circle.swatch-white.active {
+            box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #888;
+            border-color: #888;
+        }
+
+        .swatch-label {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color .2s;
+        }
+
+        .swatch-wrap.active .swatch-label {
+            color: var(--text);
+        }
+
+        /* Progressive steps */
+        .config-step {
+            position: relative;
+            padding: 28px 0 28px 34px;
+            transition: opacity .5s;
+        }
+
+        .config-step::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+            transition: background .4s;
+        }
+
+        .config-step:last-of-type::before {
+            display: none;
+        }
+
+        .step-node {
+            position: absolute;
+            left: 0;
+            top: 30px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .35s;
+            z-index: 1;
+        }
+
+        .step-node-inner {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: transparent;
+            transition: all .35s;
+        }
+
+        .config-step.step-unlocked .step-node {
+            border-color: var(--text);
+        }
+
+        .config-step.step-unlocked .step-node-inner {
+            background: var(--text);
+        }
+
+        .config-step.step-done .step-node {
+            background: var(--text);
+            border-color: var(--text);
+        }
+
+        .config-step.step-done::before {
+            background: var(--text);
+        }
+
+        .step-node-check {
+            display: none;
+        }
+
+        .config-step.step-done .step-node-inner {
+            display: none;
+        }
+
+        .config-step.step-done .step-node-check {
+            display: block;
+        }
+
+        .config-step.step-locked {
+            opacity: .3;
+            pointer-events: none;
+        }
+
+        .config-step.step-unlocked {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .step-header {
+            cursor: pointer;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .step-num {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: .2em;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: color .3s;
+        }
+
+        .config-step.step-unlocked .step-num {
+            color: var(--text);
+        }
+
+        .config-step.step-done .step-num {
+            color: var(--text-muted);
+        }
+
+        .step-title {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .config-step.step-done .step-title {
+            color: var(--text-muted);
+        }
+
+        .step-body {
+            overflow: hidden;
+            max-height: 320px;
+            transition: max-height .6s cubic-bezier(.4, 0, .2, 1), opacity .45s;
+            opacity: 1;
+        }
+
+        .step-body-hidden {
+            max-height: 0 !important;
+            opacity: 0;
+        }
+
+        /* ── MODEL DESCRIPTION ────────────────────── */
+        #modelDesc {
+            transition: opacity .4s, transform .4s;
+        }
+
+        #modelDesc.fading {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        #modelDesc::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 28px;
+        }
+
+        #descLabel {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .36em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        #descTitle {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(.9rem, 1.4vw, 1.25rem);
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text);
+            margin: 0 0 18px;
+            line-height: 1.2;
+        }
+
+        #descBody {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 2;
+            letter-spacing: .03em;
+            margin: 0 0 28px;
+        }
+
+        .measurements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border);
+        }
+
+        .measurements-grid>div {
+            padding: 16px 0 16px 0;
+            border-right: 1px solid var(--border);
+        }
+
+        .measurements-grid>div:nth-child(2),
+        .measurements-grid>div:nth-child(3) {
+            padding-left: 16px;
+        }
+
+        .measurements-grid>div:last-child {
+            border-right: none;
+        }
+
+        .meas-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .meas-value {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text);
+            letter-spacing: .04em;
+        }
+
+        /* ── FOOTER LABEL ─────────────────────────── */
+        .footer-label {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .6);
+        }
+
+        /* ── MOBILE RESPONSIVE ────────────────────── */
+        @media (max-width:900px) {
+            .config-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .config-left {
+                border-right: none !important;
+                padding-right: 0 !important;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 40px;
+            }
+
+            .config-right {
+                padding-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-futura antialiased" style="background:var(--bg);color:var(--text);">
+
+    <!-- ═══ NAV ══════════════════════════════════ -->
+    <nav id="mainNav">
+        <div class="nav-announcement py-2 hidden lg:block" style="border-bottom:1px solid var(--border);">
+            <p class="text-center" style="font-size:11px;letter-spacing:.22em;color:var(--text-light);">FREE SHIPPING ON
+                ORDERS OVER €200</p>
+        </div>
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
+            <div class="flex items-center justify-between" style="height:72px;">
+                <div class="hidden lg:flex items-center gap-10">
+                    <a href="#collections" class="nav-link">Collections</a>
+                    <a href="#configurator" class="nav-link">Personalize</a>
+                </div>
+                <a href="#"
+                    class="nav-logo font-syncopate font-bold tracking-widest hover:opacity-60 transition-opacity absolute left-1/2 -translate-x-1/2">KAYNOTOMIA</a>
+                <div class="hidden lg:flex items-center gap-10">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <div class="flex items-center gap-5 ml-4">
+                        <button class="nav-icon hover:opacity-50 transition-opacity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </button>
+                        <button class="nav-icon hover:opacity-50 transition-opacity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg>
+                        </button>
+                        <button id="darkToggle" aria-label="Toggle dark mode"></button>
+                    </div>
+                </div>
+                <a href="#" class="nav-logo lg:hidden font-syncopate font-bold"
+                    style="font-size:11px;letter-spacing:.28em;">KAYNOTOMIA</a>
+                <button class="nav-icon lg:hidden hover:opacity-50 transition-opacity" id="mobileMenuBtn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden"
+            style="background:var(--nav-bg);border-top:1px solid var(--border);">
+            <div class="px-6 py-10 space-y-7">
+                <a href="#collections" class="block nav-link"
+                    style="font-size:13px;color:var(--text)!important;">Collections</a>
+                <a href="#configurator" class="block nav-link"
+                    style="font-size:13px;color:var(--text)!important;">Personalize</a>
+                <a href="#about" class="block nav-link" style="font-size:13px;color:var(--text)!important;">About</a>
+                <a href="#contact" class="block nav-link"
+                    style="font-size:13px;color:var(--text)!important;">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO ══════════════════════════════════ -->
+    <section id="heroSection" class="relative h-screen flex items-center justify-center overflow-hidden"
+        style="background:var(--bg-subtle);">
+        <div class="absolute inset-0 overflow-hidden">
+            <img id="heroImg" src="assets/images/hero.webp" alt="KAYNOTOMIA Hero"
+                class="w-full h-full object-cover object-center">
+        </div>
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <p class="mb-6 animate-fade-up"
+                style="font-size:12px;letter-spacing:.38em;color:rgba(255,255,255,.85);font-weight:500;text-transform:uppercase;animation-delay:.3s;">
+                Nueva Colección 2026</p>
+            <h1 class="section-title text-4xl md:text-6xl lg:text-7xl text-white mb-8 animate-fade-up"
+                style="font-weight:200;animation-delay:.5s;letter-spacing:.2em;">DESIGN BEYOND<br>CONVENTION</h1>
+            <p class="text-white/80 mb-10 max-w-lg mx-auto animate-fade-up"
+                style="font-size:15px;font-weight:300;letter-spacing:.07em;line-height:2;animation-delay:.7s;">
+                Arquitectura escultural. Materiales innovadores.<br>Personalización infinita.</p>
+            <a href="#configurator" class="btn-luxury animate-fade-up" style="animation-delay:.9s;">Crear Mi Bolso</a>
+        </div>
+    </section>
+
+    <!-- ═══ SPLIT ═════════════════════════════════ -->
+    <section class="py-24 lg:py-36" style="background:var(--bg);">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-28 items-center">
+                <div class="reveal">
+                    <span class="section-label block mb-5">Nueva Colección 2026</span>
+                    <h2 class="section-title mb-7" style="font-size:clamp(1.8rem,4vw,3.2rem);font-weight:300;">
+                        Innovación<br>en cada detalle</h2>
+                    <p class="mb-9"
+                        style="font-size:16px;font-weight:300;color:var(--text-light);letter-spacing:.03em;line-height:2;max-width:420px;">
+                        Cada pieza KAYNOTOMIA fusiona diseño arquitectónico con materiales de vanguardia. Creamos bolsos
+                        que trascienden la funcionalidad para convertirse en obras de arte portables.</p>
+                    <a href="#collections" class="link-underline"
+                        style="font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--text);">Explorar
+                        Colección &nbsp;→</a>
+                </div>
+                <div class="reveal image-hover-zoom" style="animation-delay:.2s;">
+                    <img src="assets/images/BOLSO%20GRIS%20TEST%205_5.JPG" alt="KAYNOTOMIA Product"
+                        class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ COLLECTIONS ════════════════════════════ -->
+    <section id="collections" class="py-24 lg:py-36" style="background:var(--bg-subtle);">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
+            <div class="text-center mb-16 reveal">
+                <span class="section-label block mb-5">Colecciones</span>
+                <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.2rem);font-weight:300;">Nuestra Línea</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="reveal group cursor-pointer">
+                    <div class="image-hover-zoom mb-5 aspect-[3/4]" style="background:var(--bg-mid);">
+                        <img src="assets/images/BOLSO%20GRIS%20TEST%205_1.JPG" alt="Negro"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="product-name mb-2 group-hover:opacity-50 transition-opacity">Negro</h3>
+                    <p class="collection-label">Desde €180</p>
+                </div>
+                <div class="reveal group cursor-pointer" style="animation-delay:.15s;">
+                    <div class="image-hover-zoom mb-5 aspect-[3/4]" style="background:var(--bg-mid);">
+                        <img src="assets/images/BOLSO%20GRIS%20TEST%205_2.JPG" alt="Gris"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="product-name mb-2 group-hover:opacity-50 transition-opacity">Gris</h3>
+                    <p class="collection-label">Desde €180</p>
+                </div>
+                <div class="reveal group cursor-pointer" style="animation-delay:.3s;">
+                    <div class="image-hover-zoom mb-5 aspect-[3/4]" style="background:var(--bg-mid);">
+                        <img src="assets/images/BOLSO%20GRIS%20TEST%205.JPG" alt="Blanco"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="product-name mb-2 group-hover:opacity-50 transition-opacity">Blanco</h3>
+                    <p class="collection-label">Desde €180</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CONFIGURATOR ══════════════════════════ -->
+    <section id="configurator" style="background:var(--bg);">
+        <div class="text-center reveal" style="padding:56px 24px 40px;">
+            <span class="section-label block mb-3">Personalización</span>
+            <h2 class="section-title" style="font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:300;">Construye Tu Pieza
+                Única</h2>
+            <p style="font-size:13px;letter-spacing:.14em;color:var(--text-light);font-weight:300;margin-top:12px;">
+                Elige cada detalle de tu bolso</p>
+        </div>
+
+        <div class="config-grid"
+            style="display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:0 auto;padding:0 4rem 80px;">
+
+            <!-- LEFT: image + description -->
+            <div class="config-left" style="padding-right:4rem;border-right:1px solid var(--border);">
+
+                <!-- Image panel -->
+                <div id="imagePanelWrap"
+                    style="position:relative;overflow:hidden;background:#c9ccd0;transition:background .6s;border-radius:4px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;">
+                    <img src="assets/images/BOLSO%20GRIS%20TEST%205_1.JPG" id="configPreview"
+                        style="display:block;width:100%;height:100%;object-fit:cover;box-sizing:border-box;transition:opacity .4s;">
+                    <img src="" id="configHover"
+                        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-sizing:border-box;opacity:0;transition:opacity .3s;pointer-events:none;">
+                    <div
+                        style="position:absolute;bottom:0;left:0;right:0;padding:40px 32px 24px;background:linear-gradient(to top,rgba(0,0,0,.3),transparent);pointer-events:none;">
+                        <div style="display:flex;align-items:baseline;gap:10px;">
+                            <h3 id="configName"
+                                style="font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:#fff;margin:0;">
+                            </h3>
+                            <p id="configPrice" style="font-size:18px;font-weight:200;color:#fff;margin:0;">€180</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div id="modelDesc" style="padding:32px 0 0;">
+                    <span id="descLabel"></span>
+                    <h3 id="descTitle"></h3>
+                    <p id="descBody"></p>
+                    <div class="measurements-grid">
+                        <div><span class="meas-label">Altura</span><span class="meas-value">14 cm</span></div>
+                        <div><span class="meas-label">Ancho</span><span class="meas-value">8 cm</span></div>
+                        <div><span class="meas-label">Base</span><span class="meas-value">18 cm</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: steps -->
+            <div class="config-right reveal" style="padding-left:4rem;">
+
+                <div class="config-step step-unlocked" id="step-model">
+                    <div class="step-node">
+                        <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
+                            viewBox="0 0 8 8" fill="none">
+                            <polyline points="1,4 3,6 7,2" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="step-header" data-toggle="model"><span class="step-num">01</span>
+                        <h4 class="step-title">Elige Tu Modelo</h4>
+                    </div>
+                    <div class="step-body" id="body-model">
+                        <div class="flex flex-wrap gap-3 pt-5" id="modelOptions"></div>
+                    </div>
+                </div>
+
+                <div class="config-step step-locked" id="step-sack">
+                    <div class="step-node">
+                        <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
+                            viewBox="0 0 8 8" fill="none">
+                            <polyline points="1,4 3,6 7,2" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="step-header" data-toggle="sack"><span class="step-num">02</span>
+                        <h4 class="step-title">Color de Saco Interno</h4>
+                    </div>
+                    <div class="step-body step-body-hidden" id="body-sack">
+                        <div class="flex gap-6 items-start pt-5" id="sackColors"></div>
+                    </div>
+                </div>
+
+                <div class="config-step step-locked" id="step-cord">
+                    <div class="step-node">
+                        <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
+                            viewBox="0 0 8 8" fill="none">
+                            <polyline points="1,4 3,6 7,2" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="step-header" data-toggle="cord"><span class="step-num">03</span>
+                        <h4 class="step-title">Tipo de Cuerda</h4>
+                    </div>
+                    <div class="step-body step-body-hidden" id="body-cord">
+                        <div class="flex flex-wrap gap-3 pt-5" id="cordOptions"></div>
+                    </div>
+                </div>
+
+                <div class="config-step step-locked" id="step-template">
+                    <div class="step-node">
+                        <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
+                            viewBox="0 0 8 8" fill="none">
+                            <polyline points="1,4 3,6 7,2" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="step-header" data-toggle="template"><span class="step-num">04</span>
+                        <h4 class="step-title">Color de Plantilla</h4>
+                    </div>
+                    <div class="step-body step-body-hidden" id="body-template">
+                        <div class="flex gap-6 items-start pt-5" id="templateColors"></div>
+                    </div>
+                </div>
+
+                <div class="config-step step-locked" id="step-hook">
+                    <div class="step-node">
+                        <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
+                            viewBox="0 0 8 8" fill="none">
+                            <polyline points="1,4 3,6 7,2" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="step-header" data-toggle="hook"><span class="step-num">05</span>
+                        <h4 class="step-title">Ganchos Decorativos</h4>
+                    </div>
+                    <div class="step-body step-body-hidden" id="body-hook">
+                        <div class="flex flex-wrap gap-3 pt-5" id="hookOptions"></div>
+                    </div>
+                </div>
+
+                <div id="addToCartWrap"
+                    style="opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s;pointer-events:none;margin-top:48px;">
+                    <button id="addToCartBtn" class="btn-luxury btn-luxury-dark w-full text-center"
+                        style="padding:20px 40px;">Añadir al Carrito</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ════════════════════════════════ -->
+    <footer class="py-16 lg:py-24" style="background:var(--inv-bg);color:var(--inv-text);">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-14">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <h3 class="font-syncopate font-bold tracking-widest mb-6"
+                        style="font-size:12px;color:var(--inv-text);">KAYNOTOMIA</h3>
+                    <p
+                        style="font-size:14px;font-weight:300;color:rgba(255,255,255,.75);line-height:2.1;letter-spacing:.03em;">
+                        Innovación en diseño.<br>Arquitectura escultural.<br>Personalización sin límites.</p>
+                </div>
+                <div>
+                    <h4 class="footer-label mb-6" style="color:rgba(255,255,255,.5);">Shop</h4>
+                    <ul class="space-y-4" style="font-size:14px;font-weight:300;color:rgba(255,255,255,.75);">
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Colección</a></li>
+                        <li><a href="#configurator" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Personalizar</a></li>
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-label mb-6" style="color:rgba(255,255,255,.5);">Info</h4>
+                    <ul class="space-y-4" style="font-size:14px;font-weight:300;color:rgba(255,255,255,.75);">
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Sobre Nosotros</a></li>
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Materiales</a></li>
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Envíos</a></li>
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Devoluciones</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-label mb-6" style="color:rgba(255,255,255,.5);">Connect</h4>
+                    <ul class="space-y-4" style="font-size:14px;font-weight:300;color:rgba(255,255,255,.75);">
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Instagram</a></li>
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">Email</a></li>
+                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                                style="letter-spacing:.04em;">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center" style="border-top:1px solid rgba(128,128,128,.2);">
+                <p class="footer-label">© 2026 KAYNOTOMIA — Design Beyond Convention</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ── DATA ──────────────────────────────────
+        const config = {
+            models: [
+                {
+                    id: 'negro', name: 'Negro', price: 180,
+                    img: 'assets/images/BOLSO%20GRIS%20TEST%205_1.JPG',
+                    descTitle: 'Nimbus Black',
+                    descBody: 'Nimbus Black es la pieza más alineada con el concepto. Su nombre proviene de las nubes oscuras que anuncian lluvia, y su diseño se inspira en las formas simples de las nubes presentes en los dibujos infantiles.\n\nEl saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.'
+                },
+                {
+                    id: 'gris', name: 'Gris', price: 180,
+                    img: 'assets/images/BOLSO%20GRIS%20TEST%205_2.JPG',
+                    descTitle: 'Nimbus Grey',
+                    descBody: 'Nimbus Grey debe su nombre a los cumulonimbus, las nubes oscuras que anuncian precipitación. Su diseño se inspira en las formas simples de las nubes presentes en los dibujos infantiles.\n\nEl saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.'
+                },
+                {
+                    id: 'blanco', name: 'Blanco', price: 180,
+                    img: 'assets/images/BOLSO%20GRIS%20TEST%205.JPG',
+                    descTitle: 'Nimbus Triple White',
+                    descBody: 'La Nimbus Triple White cuenta con un case blanco y un llavero a juego. Aunque el saco de terciopelo es intercambiable, la combinación original fue pensada para lograr un diseño completamente blanco.\n\nEl saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.'
+                }
+            ],
+            sacks: [
+                { id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_10.JPG' },
+                { id: 'blanco', name: 'Blanco', hex: '#F5F5F0', img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' }
+            ],
+            cords: [
+                { id: 'cotton', name: 'Algodón', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' },
+                { id: 'steel', name: 'Acero', mod: 10, img: 'assets/images/BOLSO%20GRIS%20TEST%205_3.JPG' }
+            ],
+            templates: [
+                { id: 'blanco', name: 'Blanco', hex: '#F0EEE9', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
+                { id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
+                { id: 'burdeos', name: 'Burdeos', hex: '#7A2035', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
+                { id: 'lila', name: 'Lila', hex: '#A98EC8', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' }
+            ],
+            hooks: [
+                { id: 'light', name: 'Metal Claro', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_6.JPG' },
+                { id: 'dark', name: 'Metal Oscuro', mod: 5, img: 'assets/images/BOLSO%20GRIS%20TEST%205_4.JPG' }
+            ]
+        };
+
+        const STEP_ORDER = ['model', 'sack', 'cord', 'template', 'hook'];
+        let state = { model: null, sack: null, cord: null, template: null, hook: null };
+        let completed = new Set();
+        let previewTimer;
+
+        const imgBgMap = {
+            'BOLSO%20GRIS%20TEST%205_1.JPG': '#1f1f1f',
+            'BOLSO%20GRIS%20TEST%205_2.JPG': '#c9ccd0',
+            'BOLSO%20GRIS%20TEST%205.JPG': '#dcdcdc',
+            'BOLSO%20GRIS%20TEST%205_10.JPG': '#1c1c1c',
+            'BOLSO%20GRIS%20TEST%205_11.JPG': '#e0ddd8',
+            'BOLSO%20GRIS%20TEST%205_3.JPG': '#c8ccd0',
+            'BOLSO%20GRIS%20TEST%205_9.JPG': '#d6d3cf',
+            'BOLSO%20GRIS%20TEST%205_6.JPG': '#d4d6d9',
+            'BOLSO%20GRIS%20TEST%205_4.JPG': '#1a1a1a'
+        };
+
+        // ── HELPERS ──────────────────────────────
+        function updateBg(src) {
+            const w = document.getElementById('imagePanelWrap');
+            if (w) w.style.background = imgBgMap[src.split('/').pop()] || '#d0d2d4';
+        }
+
+        function setPreview(src) {
+            const el = document.getElementById('configPreview');
+            if ((el.getAttribute('src') || '') === src) return;
+            updateBg(src);
+            el.style.opacity = '0';
+            clearTimeout(previewTimer);
+            previewTimer = setTimeout(() => { el.src = src; el.style.opacity = '1'; }, 280);
+        }
+
+        function showHover(src) {
+            const h = document.getElementById('configHover');
+            h.src = src; updateBg(src);
+            h.onload = () => { h.style.opacity = '1'; };
+            if (h.complete && h.naturalWidth) h.style.opacity = '1';
+        }
+        function hideHover() {
+            const h = document.getElementById('configHover');
+            h.style.opacity = '0';
+            const p = document.getElementById('configPreview');
+            if (p.getAttribute('src')) updateBg(p.getAttribute('src'));
+        }
+
+        function setDesc(model, animate) {
+            const desc = document.getElementById('modelDesc');
+            if (!desc || !model) return;
+            const apply = () => {
+                document.getElementById('descLabel').textContent = model.descLabel || '';
+                document.getElementById('descTitle').textContent = model.descTitle || '';
+                const body = document.getElementById('descBody');
+                const parts = (model.descBody || '').split('\n\n');
+                body.innerHTML = parts.map((p, i) =>
+                    '<span style="display:block' + (i < parts.length - 1 ? ';margin-bottom:14px' : '') + '">' + p + '</span>'
+                ).join('');
+                desc.classList.remove('fading');
+            };
+            if (animate) {
+                desc.classList.add('fading');
+                setTimeout(apply, 240);
+            } else {
+                apply();
+            }
+        }
+
+        function updateLabels() {
+            const price = (state.model ? state.model.price : 180)
+                + (state.cord ? state.cord.mod : 0)
+                + (state.hook ? state.hook.mod : 0);
+            document.getElementById('configPrice').textContent = '€' + price;
+            const names = [
+                state.model ? state.model.name : null,
+                state.sack ? 'Saco ' + state.sack.name : null,
+                state.cord ? 'Cuerda ' + state.cord.name : null,
+                state.template ? 'Plantilla ' + state.template.name : null,
+                state.hook ? 'Ganchos ' + state.hook.name : null
+            ].filter(Boolean);
+            document.getElementById('configName').textContent = (names[names.length - 1] || '').toUpperCase();
+        }
+
+        // ── STEP LOGIC ────────────────────────────
+        function unlockStep(id) {
+            const el = document.getElementById('step-' + id);
+            if (!el) return;
+            el.classList.remove('step-locked'); el.classList.add('step-unlocked');
+            const body = document.getElementById('body-' + id);
+            if (body) requestAnimationFrame(() => body.classList.remove('step-body-hidden'));
+        }
+        function collapseStep(id) {
+            const body = document.getElementById('body-' + id);
+            if (body) body.classList.add('step-body-hidden');
+        }
+        function markDone(id) {
+            const el = document.getElementById('step-' + id);
+            if (el) el.classList.add('step-done');
+            completed.add(id);
+        }
+
+        function choose(type, id) {
+            const key = { sack: 'sacks', cord: 'cords', template: 'templates', hook: 'hooks', model: 'models' }[type];
+            const item = config[key].find(x => x.id === id);
+            if (!item) return;
+            state[type] = item;
+            if (item.img) setPreview(item.img);
+            if (type === 'model') setDesc(item, true);
+            markDone(type); collapseStep(type);
+            const idx = STEP_ORDER.indexOf(type);
+            if (idx < STEP_ORDER.length - 1) {
+                const next = STEP_ORDER[idx + 1];
+                unlockStep(next);
+                setTimeout(() => {
+                    const el = document.getElementById('step-' + next);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 350);
+            }
+            if (completed.size === STEP_ORDER.length) {
+                const w = document.getElementById('addToCartWrap');
+                w.style.opacity = '1'; w.style.transform = 'translateY(0)'; w.style.pointerEvents = 'auto';
+            }
+            render(); updateLabels();
+        }
+
+        // ── RENDER ────────────────────────────────
+        function render() {
+            document.getElementById('modelOptions').innerHTML = config.models.map(m =>
+                '<button class="text-option ' + (state.model && state.model.id === m.id ? 'active' : '') + '" data-type="model" data-id="' + m.id + '" data-img="' + m.img + '">' +
+                '<span class="opt-dot"></span>' + m.name + '</button>'
+            ).join('');
+
+            document.getElementById('sackColors').innerHTML = config.sacks.map(s =>
+                '<div class="swatch-wrap ' + (state.sack && state.sack.id === s.id ? 'active' : '') + '" data-type="sack" data-id="' + s.id + '" data-img="' + s.img + '">' +
+                '<div class="swatch-circle ' + (s.id === 'blanco' ? 'swatch-white ' : '') + (state.sack && state.sack.id === s.id ? 'active' : '') + '" style="background:' + s.hex + ';"></div>' +
+                '<span class="swatch-label">' + s.name + '</span></div>'
+            ).join('');
+
+            document.getElementById('cordOptions').innerHTML = config.cords.map(c =>
+                '<button class="text-option ' + (state.cord && state.cord.id === c.id ? 'active' : '') + '" data-type="cord" data-id="' + c.id + '" data-img="' + c.img + '">' +
+                '<span class="opt-dot"></span>' + c.name + (c.mod > 0 ? ' <span style="font-size:10px;opacity:.6;">+€' + c.mod + '</span>' : '') + '</button>'
+            ).join('');
+
+            document.getElementById('templateColors').innerHTML = config.templates.map(t =>
+                '<div class="swatch-wrap ' + (state.template && state.template.id === t.id ? 'active' : '') + '" data-type="template" data-id="' + t.id + '" data-img="' + t.img + '">' +
+                '<div class="swatch-circle ' + (t.id === 'blanco' ? 'swatch-white ' : '') + (state.template && state.template.id === t.id ? 'active' : '') + '" style="background:' + t.hex + ';"></div>' +
+                '<span class="swatch-label">' + t.name + '</span></div>'
+            ).join('');
+
+            document.getElementById('hookOptions').innerHTML = config.hooks.map(h =>
+                '<button class="text-option ' + (state.hook && state.hook.id === h.id ? 'active' : '') + '" data-type="hook" data-id="' + h.id + '" data-img="' + h.img + '">' +
+                '<span class="opt-dot"></span>' + h.name + (h.mod > 0 ? ' <span style="font-size:10px;opacity:.6;">+€' + h.mod + '</span>' : '') + '</button>'
+            ).join('');
+        }
+
+        // ── EVENTS ────────────────────────────────
+        document.addEventListener('click', function (e) {
+            var header = e.target.closest('[data-toggle]');
+            if (header) {
+                var stepId = header.dataset.toggle;
+                var el = document.getElementById('step-' + stepId);
+                if (el && el.classList.contains('step-unlocked')) {
+                    var body = document.getElementById('body-' + stepId);
+                    if (body) body.classList.toggle('step-body-hidden');
+                }
+                return;
+            }
+            var el = e.target.closest('[data-type]');
+            if (el) choose(el.dataset.type, el.dataset.id);
+        });
+
+        document.addEventListener('mouseover', function (e) {
+            var el = e.target.closest('[data-type][data-img]');
+            if (el && el.dataset.img) showHover(el.dataset.img);
+        });
+        document.addEventListener('mouseout', function (e) {
+            if (e.target.closest('[data-type][data-img]')) hideHover();
+        });
+
+        document.getElementById('addToCartBtn').addEventListener('click', function () {
+            var p = (state.model ? state.model.price : 180) + (state.cord ? state.cord.mod : 0) + (state.hook ? state.hook.mod : 0);
+            alert('¡Añadido al carrito!\n\nModelo: ' + (state.model ? state.model.name : '—') +
+                '\nSaco: ' + (state.sack ? state.sack.name : '—') +
+                '\nCuerda: ' + (state.cord ? state.cord.name : '—') +
+                '\nPlantilla: ' + (state.template ? state.template.name : '—') +
+                '\nGanchos: ' + (state.hook ? state.hook.name : '—') +
+                '\n\nTotal: €' + p);
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // ── NAV SCROLL ────────────────────────────
+        var mainNav = document.getElementById('mainNav');
+        var heroSec = document.getElementById('heroSection');
+        function updateNav() {
+            if (!heroSec) return;
+            if (heroSec.getBoundingClientRect().bottom <= 0) {
+                mainNav.classList.add('nav-solid');
+            } else {
+                mainNav.classList.remove('nav-solid');
+            }
+        }
+        window.addEventListener('scroll', updateNav, { passive: true });
+        updateNav();
+
+        // ── SCROLL REVEAL ─────────────────────────
+        function revealOnScroll() {
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // ── DARK MODE ─────────────────────────────
+        var htmlEl = document.documentElement;
+        var toggleBtn = document.getElementById('darkToggle');
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') htmlEl.classList.add('dark');
+        else if (saved === 'light') htmlEl.classList.remove('dark');
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) htmlEl.classList.add('dark');
+
+        toggleBtn.addEventListener('click', function () {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // ── INIT ──────────────────────────────────
+        render();
+        updateBg('assets/images/BOLSO%20GRIS%20TEST%205_1.JPG');
+        setDesc(config.models[0], false);
+        revealOnScroll();
+    </script>
+</body>
+
+</html>
