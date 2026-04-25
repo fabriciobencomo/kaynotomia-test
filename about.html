@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — KAYNOTOMIA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Jost:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ── VARIABLES ────────────────────────────── */
+        :root {
+            --bg: #fff;
+            --bg-subtle: #F4F3F1;
+            --bg-mid: #E8E6E2;
+            --text: #1a1a1a;
+            --text-light: #888880;
+            --text-muted: #aaaaaa;
+            --border: #E8E6E2;
+            --border-soft: #e0ded9;
+            --nav-bg: #fff;
+            --inv-bg: #000;
+            --inv-text: #fff;
+        }
+
+        html.dark {
+            --bg: #0e0e0e;
+            --bg-subtle: #161616;
+            --bg-mid: #232323;
+            --text: #e8e6e2;
+            --text-light: #b0b0a6;
+            --text-muted: #787870;
+            --border: #2a2a2a;
+            --border-soft: #252525;
+            --nav-bg: #0e0e0e;
+            --inv-bg: #e8e6e2;
+            --inv-text: #0e0e0e;
+        }
+
+        * {
+            font-family: 'Jost', 'Futura', 'Century Gothic', Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ──────────────────────────────────── */
+        #mainNav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transition: background .5s, border-color .5s;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+        }
+
+        #mainNav.solid {
+            background: var(--nav-bg);
+            border-bottom-color: var(--border-soft);
+        }
+
+        .nav-link {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #fff;
+            position: relative;
+            transition: opacity .3s;
+        }
+
+        #mainNav.solid .nav-link {
+            color: var(--text);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width .4s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            opacity: .55;
+        }
+
+        .nav-logo {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: .3em;
+            color: #fff;
+            text-decoration: none;
+            transition: color .5s, opacity .3s;
+        }
+
+        #mainNav.solid .nav-logo {
+            color: var(--text);
+        }
+
+        .nav-logo:hover {
+            opacity: .6;
+        }
+
+        .nav-icon {
+            color: #fff;
+            transition: color .5s;
+        }
+
+        #mainNav.solid .nav-icon {
+            color: var(--text);
+        }
+
+        /* dark toggle */
+        #darkToggle {
+            width: 36px;
+            height: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        #mainNav.solid #darkToggle {
+            border-color: var(--border-soft);
+        }
+
+        #darkToggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .7);
+            transition: transform .3s, background .3s;
+        }
+
+        #mainNav.solid #darkToggle::after {
+            background: var(--text-light);
+        }
+
+        html.dark #mainNav.solid #darkToggle::after {
+            transform: translateX(16px);
+            background: var(--text);
+        }
+
+        html.dark #darkToggle::after {
+            transform: translateX(16px);
+        }
+
+        /* ── HERO SECTION ─────────────────────────── */
+        #hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        #heroImg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transform: scale(1.08);
+            animation: heroZoom 2.4s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        @keyframes heroZoom {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        #heroOverlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .65) 0%, rgba(0, 0, 0, .15) 50%, transparent 100%);
+        }
+
+        #heroContent {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 0 7vw 8vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        /* ── ANIMATIONS ───────────────────────────── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(32px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            animation: fadeUp .9s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        /* ── REVEAL ───────────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .reveal.active {
+            animation: fadeUp 1s ease-out forwards;
+        }
+
+        /* ── LINK UNDERLINE ───────────────────────── */
+        .link-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width .4s;
+        }
+
+        .link-underline:hover::after {
+            width: 100%;
+        }
+
+        /* ── SECTION DIVIDER ──────────────────────── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* ── PARALLAX QUOTE ───────────────────────── */
+        #quoteSection {
+            position: relative;
+            overflow: hidden;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+
+        #quoteBg {
+            position: absolute;
+            inset: 0;
+            background: var(--inv-bg);
+            transition: background .4s;
+        }
+
+        html.dark #quoteBg {
+            background: #0a0a0a;
+        }
+
+        /* ── SIDE SCROLL TEXT ─────────────────────── */
+        .marquee-track {
+            display: flex;
+            gap: 80px;
+            width: max-content;
+            animation: marquee 22s linear infinite;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ── STATEMENT LINES ──────────────────────── */
+        .statement-line {
+            overflow: hidden;
+        }
+
+        .statement-line span {
+            display: block;
+            transform: translateY(100%);
+            transition: transform .9s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .statement-line.revealed span {
+            transform: translateY(0);
+        }
+
+        /* ── IMAGE HOVER ──────────────────────────── */
+        .img-hover {
+            overflow: hidden;
+        }
+
+        .img-hover img {
+            transition: transform .9s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .img-hover:hover img {
+            transform: scale(1.04);
+        }
+
+        /* ── SCROLLBAR ────────────────────────────── */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-subtle);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ NAV ══════════════════════════════════ -->
+    <nav id="mainNav">
+        <div style="padding:0 48px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;height:72px;">
+                <div class="hidden lg:flex items-center" style="gap:40px;">
+                    <a href="index.html" class="nav-link">Collections</a>
+                    <a href="index.html#configurator" class="nav-link">Personalize</a>
+                </div>
+                <a href="index.html" class="nav-logo"
+                    style="position:absolute;left:50%;transform:translateX(-50%);">KAYNOTOMIA</a>
+                <div class="hidden lg:flex items-center" style="gap:40px;">
+                    <a href="about.html" class="nav-link"
+                        style="opacity:.55;text-decoration:underline;text-underline-offset:4px;">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <div style="display:flex;align-items:center;gap:20px;margin-left:16px;">
+                        <button class="nav-icon" style="background:none;border:none;cursor:pointer;padding:0;">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </button>
+                        <a href="index.html#configurator" class="nav-icon"
+                            style="background:none;border:none;cursor:pointer;padding:0;text-decoration:none;">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg>
+                        </a>
+                        <button id="darkToggle" aria-label="Toggle dark mode"></button>
+                    </div>
+                </div>
+                <!-- Mobile -->
+                <a href="index.html" class="nav-logo lg:hidden"
+                    style="font-size:11px;letter-spacing:.28em;position:static;transform:none;">KAYNOTOMIA</a>
+                <button id="mobileMenuBtn" class="nav-icon lg:hidden"
+                    style="background:none;border:none;cursor:pointer;padding:0;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu"
+            style="display:none;background:var(--nav-bg);border-top:1px solid var(--border);padding:40px 32px;gap:28px;flex-direction:column;">
+            <a href="index.html" class="nav-link" style="font-size:13px;color:var(--text)!important;">Collections</a>
+            <a href="index.html#configurator" class="nav-link"
+                style="font-size:13px;color:var(--text)!important;">Personalize</a>
+            <a href="about.html" class="nav-link" style="font-size:13px;color:var(--text)!important;">About</a>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO — full portrait photo ══════════ -->
+    <section id="hero">
+        <img id="heroImg" src="assets/images/yohana.jpg" alt="Yohana — KAYNOTOMIA">
+        <div id="heroOverlay"></div>
+        <div id="heroContent">
+
+            <!-- Bottom left: name + title -->
+            <div>
+                <p class="fade-up"
+                    style="font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:0 0 10px;animation-delay:.4s;">
+                    Diseñadora Industrial
+                </p>
+                <h1 class="fade-up"
+                    style="font-family:'Syncopate',sans-serif;font-size:clamp(2rem,5vw,4.5rem);font-weight:700;color:#fff;margin:0;line-height:.95;letter-spacing:.04em;animation-delay:.55s;">
+                    YOHANA
+                </h1>
+                <p class="fade-up"
+                    style="font-family:'Syncopate',sans-serif;font-size:clamp(1.1rem,2.6vw,2.4rem);font-weight:400;color:rgba(255,255,255,.5);margin:4px 0 0;letter-spacing:.12em;text-transform:uppercase;animation-delay:.65s;">
+                    KAYNOTOMIA
+                </p>
+            </div>
+
+            <!-- Bottom right: copy -->
+            <div class="fade-up" style="max-width:360px;animation-delay:.8s;">
+                <p
+                    style="font-size:14px;font-weight:300;line-height:2;letter-spacing:.05em;color:rgba(255,255,255,.75);margin:0;">
+                    I am an industrial designer constantly seeking projects that explore the intersection between the
+                    body, human needs, nature, and technology.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══ STATEMENT — large editorial text ═════ -->
+    <section style="background:var(--bg);padding:120px 7vw;">
+        <div style="max-width:1100px;">
+
+            <p class="section-label reveal" style="margin-bottom:48px;">Design Philosophy</p>
+
+            <!-- Each line reveals on scroll -->
+            <div class="statement-line" style="margin-bottom:8px;">
+                <span
+                    style="font-family:'Jost',sans-serif;font-size:clamp(2rem,4.5vw,4rem);font-weight:200;letter-spacing:.06em;color:var(--text);line-height:1.1;">
+                    Where the body
+                </span>
+            </div>
+            <div class="statement-line" style="margin-bottom:8px;">
+                <span
+                    style="font-family:'Jost',sans-serif;font-size:clamp(2rem,4.5vw,4rem);font-weight:200;letter-spacing:.06em;color:var(--text);line-height:1.1;">
+                    meets <em style="font-style:italic;font-weight:300;color:var(--text-light);">nature</em> &amp;
+                    technology
+                </span>
+            </div>
+            <div class="statement-line">
+                <span
+                    style="font-family:'Jost',sans-serif;font-size:clamp(2rem,4.5vw,4rem);font-weight:200;letter-spacing:.06em;color:var(--text);line-height:1.1;">
+                    — design emerges.
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══ MARQUEE ═══════════════════════════════ -->
+    <div
+        style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;overflow:hidden;background:var(--bg-subtle);">
+        <div class="marquee-track"
+            style="font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;">
+            <span>Industrial Design&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>3D Printing&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Handcrafted&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Body &amp; Space&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>KAYNOTOMIA&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Sustainable Materials&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Personalization&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Design Beyond Convention&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <!-- duplicate for seamless loop -->
+            <span>Industrial Design&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>3D Printing&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Handcrafted&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Body &amp; Space&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>KAYNOTOMIA&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Sustainable Materials&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Personalization&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+            <span>Design Beyond Convention&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;</span>
+        </div>
+    </div>
+
+    <!-- ═══ ABOUT SPLIT ═══════════════════════════ -->
+    <section style="background:var(--bg);padding:120px 7vw;">
+        <div
+            style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1300px;margin:0 auto;">
+
+            <!-- Left: text -->
+            <div>
+                <p class="section-label reveal" style="margin-bottom:32px;">The Designer</p>
+                <h2 class="reveal"
+                    style="font-family:'Jost',sans-serif;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:300;letter-spacing:.16em;text-transform:uppercase;color:var(--text);line-height:1.2;margin:0 0 36px;animation-delay:.1s;">
+                    Creativity Without<br>Boundaries
+                </h2>
+                <p class="reveal"
+                    style="font-size:15px;font-weight:300;color:var(--text-light);line-height:2.1;letter-spacing:.03em;max-width:440px;margin:0 0 24px;animation-delay:.2s;">
+                    Yohana is an industrial designer based in Latin America, driven by curiosity and a deep respect for
+                    materials, the human form, and the natural world.
+                </p>
+                <p class="reveal"
+                    style="font-size:15px;font-weight:300;color:var(--text-light);line-height:2.1;letter-spacing:.03em;max-width:440px;margin:0 0 48px;animation-delay:.3s;">
+                    KAYNOTOMIA is the expression of that search — a brand where each piece is sculpted through 3D
+                    printing, assembled by hand, and made to last.
+                </p>
+                <a href="index.html#configurator" class="link-underline reveal"
+                    style="font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--text);text-decoration:none;animation-delay:.4s;">
+                    Build Your Piece &nbsp;→
+                </a>
+            </div>
+
+            <!-- Right: secondary image (same photo, different crop) -->
+            <div class="reveal img-hover" style="animation-delay:.2s;">
+                <div style="aspect-ratio:3/4;overflow:hidden;background:var(--bg-mid);">
+                    <img src="assets/images/yohana.jpg" alt="Yohana with KAYNOTOMIA"
+                        style="width:100%;height:100%;object-fit:cover;object-position:40% 30%;transition:transform .9s cubic-bezier(.4,0,.2,1);">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══ DARK QUOTE BLOCK ═══════════════════════ -->
+    <section id="quoteSection">
+        <div id="quoteBg"></div>
+        <div style="position:relative;z-index:1;width:100%;padding:120px 7vw;">
+            <div style="max-width:900px;margin:0 auto;text-align:center;">
+                <p class="section-label reveal" style="color:rgba(255,255,255,.4);margin-bottom:48px;">The Vision</p>
+                <blockquote class="reveal"
+                    style="font-family:'Jost',sans-serif;font-size:clamp(1.2rem,2.8vw,2.2rem);font-weight:200;letter-spacing:.1em;line-height:1.7;color:rgba(255,255,255,.9);margin:0 0 48px;font-style:normal;animation-delay:.15s;">
+                    "I am an industrial designer constantly seeking projects that explore the intersection between the
+                    body, human needs, nature, and technology."
+                </blockquote>
+                <p class="reveal"
+                    style="font-size:11px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.35);margin:0;animation-delay:.3s;">
+                    — Yohana, Founder of KAYNOTOMIA
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ VALUES GRID ════════════════════════════ -->
+    <section style="background:var(--bg-subtle);padding:120px 7vw;">
+        <div style="max-width:1300px;margin:0 auto;">
+            <p class="section-label reveal" style="margin-bottom:64px;">What drives the work</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;">
+
+                <div class="reveal" style="background:var(--bg);padding:48px 40px;animation-delay:0s;">
+                    <p
+                        style="font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--text-muted);margin:0 0 20px;">
+                        01</p>
+                    <h3
+                        style="font-size:16px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text);margin:0 0 16px;">
+                        Body</h3>
+                    <p
+                        style="font-size:14px;font-weight:300;color:var(--text-light);line-height:2;letter-spacing:.03em;margin:0;">
+                        Every piece is designed to interact with the body — its weight, proportion, and movement
+                        considered from the first sketch.
+                    </p>
+                </div>
+
+                <div class="reveal" style="background:var(--bg);padding:48px 40px;animation-delay:.1s;">
+                    <p
+                        style="font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--text-muted);margin:0 0 20px;">
+                        02</p>
+                    <h3
+                        style="font-size:16px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text);margin:0 0 16px;">
+                        Nature</h3>
+                    <p
+                        style="font-size:14px;font-weight:300;color:var(--text-light);line-height:2;letter-spacing:.03em;margin:0;">
+                        Forms born from organic references — clouds, terrain, biological structures — translated into
+                        sculptural objects.
+                    </p>
+                </div>
+
+                <div class="reveal" style="background:var(--bg);padding:48px 40px;animation-delay:.2s;">
+                    <p
+                        style="font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--text-muted);margin:0 0 20px;">
+                        03</p>
+                    <h3
+                        style="font-size:16px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text);margin:0 0 16px;">
+                        Technology</h3>
+                    <p
+                        style="font-size:14px;font-weight:300;color:var(--text-light);line-height:2;letter-spacing:.03em;margin:0;">
+                        3D printing enables shapes impossible by hand. Each case is precision-fabricated, then finished
+                        and assembled with handcraft care.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA ════════════════════════════════════ -->
+    <section style="background:var(--bg);padding:120px 7vw;text-align:center;">
+        <p class="section-label reveal" style="margin-bottom:32px;">The Collection</p>
+        <h2 class="reveal"
+            style="font-family:'Jost',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:200;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin:0 0 48px;line-height:1.1;animation-delay:.1s;">
+            NIMBUS
+        </h2>
+        <a href="index.html#configurator" class="reveal"
+            style="display:inline-block;font-size:12px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;padding:17px 56px;border:1px solid var(--text);color:var(--text);text-decoration:none;transition:background .35s,color .35s;animation-delay:.2s;"
+            onmouseover="this.style.background=getComputedStyle(document.documentElement).getPropertyValue('--text');this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--bg');"
+            onmouseout="this.style.background='transparent';this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--text');">
+            Personaliza el Tuyo
+        </a>
+    </section>
+
+    <!-- ═══ FOOTER ═════════════════════════════════ -->
+    <footer style="background:var(--inv-bg);color:var(--inv-text);padding:64px 7vw 40px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px;">
+            <div>
+                <h3
+                    style="font-family:'Syncopate',sans-serif;font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--inv-text);margin:0 0 24px;">
+                    KAYNOTOMIA</h3>
+                <p
+                    style="font-size:14px;font-weight:300;color:rgba(255,255,255,.7);line-height:2.1;letter-spacing:.03em;margin:0;">
+                    Industrial Design.<br>3D Printed.<br>Handcrafted.
+                </p>
+            </div>
+            <div>
+                <h4
+                    style="font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 20px;">
+                    Shop</h4>
+                <ul
+                    style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;font-size:14px;font-weight:300;color:rgba(255,255,255,.75);">
+                    <li><a href="index.html" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">Colección</a></li>
+                    <li><a href="index.html#configurator" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">Personalizar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4
+                    style="font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 20px;">
+                    Info</h4>
+                <ul
+                    style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;font-size:14px;font-weight:300;color:rgba(255,255,255,.75);">
+                    <li><a href="about.html" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">About</a></li>
+                    <li><a href="#" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">Materiales</a></li>
+                    <li><a href="#" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">Envíos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4
+                    style="font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 20px;">
+                    Connect</h4>
+                <ul
+                    style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;font-size:14px;font-weight:300;color:rgba(255,255,255,.75);">
+                    <li><a href="#" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">Instagram</a></li>
+                    <li><a href="#" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">Email</a></li>
+                    <li><a href="#" class="link-underline"
+                            style="color:inherit;text-decoration:none;letter-spacing:.04em;">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(128,128,128,.2);padding-top:28px;text-align:center;">
+            <p
+                style="font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.4);margin:0;">
+                © 2026 KAYNOTOMIA — Design Beyond Convention</p>
+        </div>
+    </footer>
+
+    <script>
+        // ── NAV SCROLL ────────────────────────────
+        var nav = document.getElementById('mainNav');
+        var hero = document.getElementById('hero');
+        function updateNav() {
+            if (!hero) return;
+            nav.classList.toggle('solid', hero.getBoundingClientRect().bottom <= 0);
+        }
+        window.addEventListener('scroll', updateNav, { passive: true });
+        updateNav();
+
+        // ── MOBILE MENU ───────────────────────────
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            var m = document.getElementById('mobileMenu');
+            m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // ── DARK MODE ─────────────────────────────
+        var html = document.documentElement;
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') html.classList.add('dark');
+        else if (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches) html.classList.add('dark');
+
+        document.getElementById('darkToggle').addEventListener('click', function () {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // ── SCROLL REVEAL ─────────────────────────
+        function revealAll() {
+            // Standard reveal
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.88) {
+                    el.classList.add('active');
+                }
+            });
+            // Statement lines (text clip reveal)
+            document.querySelectorAll('.statement-line').forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                    el.classList.add('revealed');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealAll, { passive: true });
+        window.addEventListener('load', revealAll);
+        // Stagger statement lines
+        document.querySelectorAll('.statement-line').forEach(function (el, i) {
+            el.querySelector('span').style.transitionDelay = (i * 0.12) + 's';
+        });
+    </script>
+</body>
+
+</html>

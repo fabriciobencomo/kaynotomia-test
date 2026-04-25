@@ -24,7 +24,7 @@
         }
     </script>
     <style>
-        /* ── VARIABLES ──────────────────────────────── */
+        /* ── CSS VARIABLES ─────────────────────────── */
         :root {
             --bg: #fff;
             --bg-subtle: #F4F3F1;
@@ -93,7 +93,6 @@
             position: relative;
             padding: 0;
             flex-shrink: 0;
-            transition: border-color .3s;
         }
 
         #darkToggle::after {
@@ -216,28 +215,28 @@
         /* ── HERO ZOOM ────────────────────────────── */
         @keyframes heroZoom {
             from {
-                transform: scale(1.12);
+                transform: scale(1.12)
             }
 
             to {
-                transform: scale(1);
+                transform: scale(1)
             }
         }
 
         #heroImg {
             animation: heroZoom 2.2s cubic-bezier(.16, 1, .3, 1) both;
-            transform-origin: center center;
+            transform-origin: center;
         }
 
         @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(30px)
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0)
             }
         }
 
@@ -245,7 +244,7 @@
             animation: fadeUp 1s cubic-bezier(.16, 1, .3, 1) both;
         }
 
-        /* ── IMAGES ───────────────────────────────── */
+        /* ── UTILS ────────────────────────────────── */
         .image-hover-zoom {
             overflow: hidden;
         }
@@ -258,7 +257,6 @@
             transform: scale(1.04);
         }
 
-        /* ── SCROLL REVEAL ────────────────────────── */
         .reveal {
             opacity: 0;
             transform: translateY(28px);
@@ -268,7 +266,6 @@
             animation: fadeUp 1s ease-out forwards;
         }
 
-        /* ── LINK UNDERLINE ───────────────────────── */
         .link-underline {
             position: relative;
             display: inline-block;
@@ -354,7 +351,6 @@
         }
 
         /* ── CONFIGURATOR ─────────────────────────── */
-        /* Text options (model / cord / hook) */
         .text-option {
             display: inline-flex;
             align-items: center;
@@ -397,7 +393,6 @@
             border-color: var(--bg);
         }
 
-        /* Swatch circles */
         .swatch-wrap {
             display: flex;
             flex-direction: column;
@@ -445,7 +440,6 @@
             color: var(--text);
         }
 
-        /* Progressive steps */
         .config-step {
             position: relative;
             padding: 28px 0 28px 34px;
@@ -635,7 +629,7 @@
         }
 
         .measurements-grid>div {
-            padding: 16px 0 16px 0;
+            padding: 16px 0;
             border-right: 1px solid var(--border);
         }
 
@@ -665,7 +659,7 @@
             letter-spacing: .04em;
         }
 
-        /* ── FOOTER LABEL ─────────────────────────── */
+        /* ── FOOTER ───────────────────────────────── */
         .footer-label {
             font-size: 11px;
             font-weight: 400;
@@ -674,7 +668,188 @@
             color: rgba(255, 255, 255, .6);
         }
 
-        /* ── MOBILE RESPONSIVE ────────────────────── */
+        /* ── UNBOXING SCENE ───────────────────────── */
+        #unboxScene {
+            height: 600vh;
+            position: relative;
+        }
+
+        #unboxSticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #060606;
+        }
+
+        #unboxCanvas {
+            display: block;
+        }
+
+        #unboxVig {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background: radial-gradient(ellipse 84% 72% at 50% 50%, transparent 32%, rgba(6, 6, 6, .65) 100%);
+        }
+
+        /* section label strip above scene */
+        #unboxHeader {
+            position: absolute;
+            top: 9vh;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .6s;
+        }
+
+        #unboxHeader.show {
+            opacity: 1;
+        }
+
+        /* progress strip at bottom of canvas */
+        #unboxProgBar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            z-index: 20;
+        }
+
+        #unboxProgFill {
+            height: 100%;
+            width: 0;
+            background: rgba(232, 230, 226, .18);
+            transition: width .04s linear;
+        }
+
+        /* scroll cue that shows until user starts scrolling into scene */
+        #unboxCue {
+            position: absolute;
+            bottom: 8vh;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity .5s;
+            pointer-events: none;
+        }
+
+        #unboxCue.show {
+            opacity: 1;
+        }
+
+        #unboxCue span {
+            font-size: 9px;
+            letter-spacing: .4em;
+            text-transform: uppercase;
+            color: rgba(232, 230, 226, .35);
+        }
+
+        @keyframes ubBob {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(5px)
+            }
+        }
+
+        #unboxCue svg {
+            animation: ubBob 1.8s ease-in-out infinite;
+        }
+
+        /* panels */
+        .ub-panel {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;
+            will-change: opacity, transform;
+            max-width: 290px;
+        }
+
+        .ub-panel.L {
+            left: 6vw;
+            top: 50%;
+            transform: translateY(calc(-50% + 14px));
+        }
+
+        .ub-panel.R {
+            right: 6vw;
+            top: 50%;
+            transform: translateY(calc(-50% + 14px));
+            text-align: right;
+        }
+
+        .ub-panel.C {
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, calc(-50% + 14px));
+            text-align: center;
+            max-width: 560px;
+        }
+
+        .ub-rule {
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: rgba(232, 230, 226, .3);
+            margin-bottom: 18px;
+        }
+
+        .ub-panel.R .ub-rule {
+            margin-left: auto;
+        }
+
+        .ub-panel.C .ub-rule {
+            margin: 0 auto 18px;
+        }
+
+        .ub-eye {
+            display: block;
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: .38em;
+            text-transform: uppercase;
+            color: rgb(255, 255, 255);
+            margin-bottom: 12px;
+        }
+
+        .ub-title {
+            font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+            font-weight: 200;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .ub-body {
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: .03em;
+            line-height: 1.95;
+            color: white;
+        }
+
+        /* ── MOBILE ───────────────────────────────── */
         @media (max-width:900px) {
             .config-grid {
                 grid-template-columns: 1fr !important;
@@ -689,6 +864,22 @@
 
             .config-right {
                 padding-left: 0 !important;
+            }
+
+            #unboxScene {
+                height: 400vh;
+            }
+
+            .ub-panel {
+                max-width: 46vw;
+            }
+
+            .ub-panel.L {
+                left: 4vw;
+            }
+
+            .ub-panel.R {
+                right: 4vw;
             }
         }
     </style>
@@ -711,8 +902,8 @@
                 <a href="#"
                     class="nav-logo font-syncopate font-bold tracking-widest hover:opacity-60 transition-opacity absolute left-1/2 -translate-x-1/2">KAYNOTOMIA</a>
                 <div class="hidden lg:flex items-center gap-10">
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
                     <div class="flex items-center gap-5 ml-4">
                         <button class="nav-icon hover:opacity-50 transition-opacity">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -747,9 +938,9 @@
                     style="font-size:13px;color:var(--text)!important;">Collections</a>
                 <a href="#configurator" class="block nav-link"
                     style="font-size:13px;color:var(--text)!important;">Personalize</a>
-                <a href="#about" class="block nav-link" style="font-size:13px;color:var(--text)!important;">About</a>
-                <a href="#contact" class="block nav-link"
-                    style="font-size:13px;color:var(--text)!important;">Contact</a>
+                <a href="about.html" class="block nav-link"
+                    style="font-size:13px;color:var(--text)!important;">About</a>
+                <a href="#" class="block nav-link" style="font-size:13px;color:var(--text)!important;">Contact</a>
             </div>
         </div>
     </nav>
@@ -835,6 +1026,83 @@
         </div>
     </section>
 
+    <!-- ═══ UNBOXING EXPERIENCE ════════════════════ -->
+    <div id="unboxScene">
+        <div id="unboxSticky">
+            <canvas id="unboxCanvas"></canvas>
+            <div id="unboxVig"></div>
+
+            <!-- Header shown while frames load / before scroll -->
+            <div id="unboxHeader">
+                <span
+                    style="font-size:10px;letter-spacing:.44em;text-transform:uppercase;color:rgba(232,230,226,.3);display:block;margin-bottom:12px;">The
+                    Experience</span>
+                <span
+                    style="font-family:'Syncopate',sans-serif;font-size:clamp(1.6rem,4vw,3.5rem);font-weight:700;letter-spacing:.06em;color:#fff;">NIMBUS</span>
+            </div>
+
+            <!-- Scroll cue -->
+            <div id="unboxCue">
+                <span>Scroll to discover</span>
+                <svg width="12" height="18" viewBox="0 0 12 18" fill="none">
+                    <path d="M6 1v16M1 11l5 5 5-5" stroke="rgba(232,230,226,.3)" stroke-width="1.2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+
+            <!-- Progress bar -->
+            <div id="unboxProgBar">
+                <div id="unboxProgFill"></div>
+            </div>
+
+            <!-- Panel 1 -->
+            <div class="ub-panel L" id="ubp1">
+                <span class="ub-rule"></span>
+                <span class="ub-eye">01 — Packaging</span>
+                <h3 class="ub-title">Crafted<br>to impress</h3>
+                <p class="ub-body">A rigid matte-black box, debossed with the KAYNOTOMIA mark. First impressions are
+                    part of the design.</p>
+            </div>
+
+            <!-- Panel 2 -->
+            <div class="ub-panel R" id="ubp2">
+                <span class="ub-rule"></span>
+                <span class="ub-eye">02 — The reveal</span>
+                <h3 class="ub-title">Slow lift.<br>First look.</h3>
+                <p class="ub-body">Magnetic closure. Every millimetre of resistance intentional — anticipation is part
+                    of the experience.</p>
+            </div>
+
+            <!-- Panel 3 -->
+            <div class="ub-panel L" id="ubp3">
+                <span class="ub-rule"></span>
+                <span class="ub-eye">03 — The piece</span>
+                <h3 class="ub-title">Nimbus<br>3D printed</h3>
+                <p class="ub-body">Case fabricated layer by layer. Cloud-inspired silhouette. Rigid structure,
+                    featherlight presence.</p>
+            </div>
+
+            <!-- Panel 4 -->
+            <div class="ub-panel R" id="ubp4">
+                <span class="ub-rule"></span>
+                <span class="ub-eye">04 — Inside</span>
+                <h3 class="ub-title">Everything<br>included</h3>
+                <p class="ub-body">Handmade velvet sack. Interchangeable templates. Polished hardware. Branded keyring.
+                    Custom foam inlay.</p>
+            </div>
+
+            <!-- Panel 5 -->
+            <div class="ub-panel C" id="ubp5">
+                <span class="ub-rule"></span>
+                <span class="ub-eye">KAYNOTOMIA</span>
+                <h3 class="ub-title" style="font-size:clamp(1.4rem,2.8vw,2.4rem);">Not just a bag.<br>A complete world.
+                </h3>
+                <p class="ub-body" style="max-width:420px;margin:0 auto;">From the moment you receive it to the moment
+                    you carry it — every touch point designed with intention.</p>
+            </div>
+        </div>
+    </div>
+
     <!-- ═══ CONFIGURATOR ══════════════════════════ -->
     <section id="configurator" style="background:var(--bg);">
         <div class="text-center reveal" style="padding:56px 24px 40px;">
@@ -844,20 +1112,16 @@
             <p style="font-size:13px;letter-spacing:.14em;color:var(--text-light);font-weight:300;margin-top:12px;">
                 Elige cada detalle de tu bolso</p>
         </div>
-
         <div class="config-grid"
             style="display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:0 auto;padding:0 4rem 80px;">
-
-            <!-- LEFT: image + description -->
+            <!-- LEFT -->
             <div class="config-left" style="padding-right:4rem;border-right:1px solid var(--border);">
-
-                <!-- Image panel -->
                 <div id="imagePanelWrap"
                     style="position:relative;overflow:hidden;background:#c9ccd0;transition:background .6s;border-radius:4px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;">
                     <img src="assets/images/BOLSO%20GRIS%20TEST%205_1.JPG" id="configPreview"
-                        style="display:block;width:100%;height:100%;object-fit:cover;box-sizing:border-box;transition:opacity .4s;">
+                        style="display:block;width:100%;height:100%;object-fit:cover;transition:opacity .4s;">
                     <img src="" id="configHover"
-                        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-sizing:border-box;opacity:0;transition:opacity .3s;pointer-events:none;">
+                        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none;">
                     <div
                         style="position:absolute;bottom:0;left:0;right:0;padding:40px 32px 24px;background:linear-gradient(to top,rgba(0,0,0,.3),transparent);pointer-events:none;">
                         <div style="display:flex;align-items:baseline;gap:10px;">
@@ -868,8 +1132,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Description -->
                 <div id="modelDesc" style="padding:32px 0 0;">
                     <span id="descLabel"></span>
                     <h3 id="descTitle"></h3>
@@ -881,10 +1143,8 @@
                     </div>
                 </div>
             </div>
-
-            <!-- RIGHT: steps -->
+            <!-- RIGHT -->
             <div class="config-right reveal" style="padding-left:4rem;">
-
                 <div class="config-step step-unlocked" id="step-model">
                     <div class="step-node">
                         <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
@@ -900,7 +1160,6 @@
                         <div class="flex flex-wrap gap-3 pt-5" id="modelOptions"></div>
                     </div>
                 </div>
-
                 <div class="config-step step-locked" id="step-sack">
                     <div class="step-node">
                         <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
@@ -916,7 +1175,6 @@
                         <div class="flex gap-6 items-start pt-5" id="sackColors"></div>
                     </div>
                 </div>
-
                 <div class="config-step step-locked" id="step-cord">
                     <div class="step-node">
                         <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
@@ -932,7 +1190,6 @@
                         <div class="flex flex-wrap gap-3 pt-5" id="cordOptions"></div>
                     </div>
                 </div>
-
                 <div class="config-step step-locked" id="step-template">
                     <div class="step-node">
                         <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
@@ -948,7 +1205,6 @@
                         <div class="flex gap-6 items-start pt-5" id="templateColors"></div>
                     </div>
                 </div>
-
                 <div class="config-step step-locked" id="step-hook">
                     <div class="step-node">
                         <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
@@ -964,13 +1220,11 @@
                         <div class="flex flex-wrap gap-3 pt-5" id="hookOptions"></div>
                     </div>
                 </div>
-
                 <div id="addToCartWrap"
                     style="opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s;pointer-events:none;margin-top:48px;">
                     <button id="addToCartBtn" class="btn-luxury btn-luxury-dark w-full text-center"
                         style="padding:20px 40px;">Añadir al Carrito</button>
                 </div>
-
             </div>
         </div>
     </section>
@@ -1000,7 +1254,7 @@
                 <div>
                     <h4 class="footer-label mb-6" style="color:rgba(255,255,255,.5);">Info</h4>
                     <ul class="space-y-4" style="font-size:14px;font-weight:300;color:rgba(255,255,255,.75);">
-                        <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
+                        <li><a href="about.html" class="link-underline hover:opacity-60 transition-opacity"
                                 style="letter-spacing:.04em;">Sobre Nosotros</a></li>
                         <li><a href="#" class="link-underline hover:opacity-60 transition-opacity"
                                 style="letter-spacing:.04em;">Materiales</a></li>
@@ -1029,207 +1283,233 @@
     </footer>
 
     <script>
-        // ── DATA ──────────────────────────────────
-        const config = {
+        // ════════════════════════════════════════════════
+        // CONFIGURATOR
+        // ════════════════════════════════════════════════
+        var config = {
             models: [
                 {
-                    id: 'negro', name: 'Negro', price: 180,
-                    img: 'assets/images/BOLSO%20GRIS%20TEST%205_1.JPG',
-                    descTitle: 'Nimbus Black',
+                    id: 'negro', name: 'Negro', price: 180, img: 'assets/images/BOLSO%20GRIS%20TEST%205_1.JPG', descTitle: 'Nimbus Black',
                     descBody: 'Nimbus Black es la pieza más alineada con el concepto. Su nombre proviene de las nubes oscuras que anuncian lluvia, y su diseño se inspira en las formas simples de las nubes presentes en los dibujos infantiles.\n\nEl saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.'
                 },
                 {
-                    id: 'gris', name: 'Gris', price: 180,
-                    img: 'assets/images/BOLSO%20GRIS%20TEST%205_2.JPG',
-                    descTitle: 'Nimbus Grey',
+                    id: 'gris', name: 'Gris', price: 180, img: 'assets/images/BOLSO%20GRIS%20TEST%205_2.JPG', descTitle: 'Nimbus Grey',
                     descBody: 'Nimbus Grey debe su nombre a los cumulonimbus, las nubes oscuras que anuncian precipitación. Su diseño se inspira en las formas simples de las nubes presentes en los dibujos infantiles.\n\nEl saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.'
                 },
                 {
-                    id: 'blanco', name: 'Blanco', price: 180,
-                    img: 'assets/images/BOLSO%20GRIS%20TEST%205.JPG',
-                    descTitle: 'Nimbus Triple White',
+                    id: 'blanco', name: 'Blanco', price: 180, img: 'assets/images/BOLSO%20GRIS%20TEST%205.JPG', descTitle: 'Nimbus Triple White',
                     descBody: 'La Nimbus Triple White cuenta con un case blanco y un llavero a juego. Aunque el saco de terciopelo es intercambiable, la combinación original fue pensada para lograr un diseño completamente blanco.\n\nEl saco de terciopelo es lavable y está hecho a mano, mientras que el case ha sido fabricado mediante impresión 3D. Cuenta con una plantilla intercambiable y personalizable.'
                 }
             ],
-            sacks: [
-                { id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_10.JPG' },
-                { id: 'blanco', name: 'Blanco', hex: '#F5F5F0', img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' }
-            ],
-            cords: [
-                { id: 'cotton', name: 'Algodón', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' },
-                { id: 'steel', name: 'Acero', mod: 10, img: 'assets/images/BOLSO%20GRIS%20TEST%205_3.JPG' }
-            ],
-            templates: [
-                { id: 'blanco', name: 'Blanco', hex: '#F0EEE9', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
-                { id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
-                { id: 'burdeos', name: 'Burdeos', hex: '#7A2035', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
-                { id: 'lila', name: 'Lila', hex: '#A98EC8', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' }
-            ],
-            hooks: [
-                { id: 'light', name: 'Metal Claro', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_6.JPG' },
-                { id: 'dark', name: 'Metal Oscuro', mod: 5, img: 'assets/images/BOLSO%20GRIS%20TEST%205_4.JPG' }
-            ]
+            sacks: [{ id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_10.JPG' },
+            { id: 'blanco', name: 'Blanco', hex: '#F5F5F0', img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' }],
+            cords: [{ id: 'cotton', name: 'Algodón', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_11.JPG' },
+            { id: 'steel', name: 'Acero', mod: 10, img: 'assets/images/BOLSO%20GRIS%20TEST%205_3.JPG' }],
+            templates: [{ id: 'blanco', name: 'Blanco', hex: '#F0EEE9', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
+            { id: 'negro', name: 'Negro', hex: '#1a1a1a', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
+            { id: 'burdeos', name: 'Burdeos', hex: '#7A2035', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' },
+            { id: 'lila', name: 'Lila', hex: '#A98EC8', img: 'assets/images/BOLSO%20GRIS%20TEST%205_9.JPG' }],
+            hooks: [{ id: 'light', name: 'Metal Claro', mod: 0, img: 'assets/images/BOLSO%20GRIS%20TEST%205_6.JPG' },
+            { id: 'dark', name: 'Metal Oscuro', mod: 5, img: 'assets/images/BOLSO%20GRIS%20TEST%205_4.JPG' }]
         };
-
-        const STEP_ORDER = ['model', 'sack', 'cord', 'template', 'hook'];
-        let state = { model: null, sack: null, cord: null, template: null, hook: null };
-        let completed = new Set();
-        let previewTimer;
-
-        const imgBgMap = {
-            'BOLSO%20GRIS%20TEST%205_1.JPG': '#1f1f1f',
-            'BOLSO%20GRIS%20TEST%205_2.JPG': '#c9ccd0',
-            'BOLSO%20GRIS%20TEST%205.JPG': '#dcdcdc',
-            'BOLSO%20GRIS%20TEST%205_10.JPG': '#1c1c1c',
-            'BOLSO%20GRIS%20TEST%205_11.JPG': '#e0ddd8',
-            'BOLSO%20GRIS%20TEST%205_3.JPG': '#c8ccd0',
-            'BOLSO%20GRIS%20TEST%205_9.JPG': '#d6d3cf',
-            'BOLSO%20GRIS%20TEST%205_6.JPG': '#d4d6d9',
+        var STEP_ORDER = ['model', 'sack', 'cord', 'template', 'hook'];
+        var state = { model: null, sack: null, cord: null, template: null, hook: null };
+        var completed = new Set();
+        var previewTimer;
+        var imgBgMap = {
+            'BOLSO%20GRIS%20TEST%205_1.JPG': '#1f1f1f', 'BOLSO%20GRIS%20TEST%205_2.JPG': '#c9ccd0',
+            'BOLSO%20GRIS%20TEST%205.JPG': '#dcdcdc', 'BOLSO%20GRIS%20TEST%205_10.JPG': '#1c1c1c',
+            'BOLSO%20GRIS%20TEST%205_11.JPG': '#e0ddd8', 'BOLSO%20GRIS%20TEST%205_3.JPG': '#c8ccd0',
+            'BOLSO%20GRIS%20TEST%205_9.JPG': '#d6d3cf', 'BOLSO%20GRIS%20TEST%205_6.JPG': '#d4d6d9',
             'BOLSO%20GRIS%20TEST%205_4.JPG': '#1a1a1a'
         };
 
-        // ── HELPERS ──────────────────────────────
         function updateBg(src) {
-            const w = document.getElementById('imagePanelWrap');
+            var w = document.getElementById('imagePanelWrap');
             if (w) w.style.background = imgBgMap[src.split('/').pop()] || '#d0d2d4';
         }
-
         function setPreview(src) {
-            const el = document.getElementById('configPreview');
+            var el = document.getElementById('configPreview');
             if ((el.getAttribute('src') || '') === src) return;
-            updateBg(src);
-            el.style.opacity = '0';
-            clearTimeout(previewTimer);
-            previewTimer = setTimeout(() => { el.src = src; el.style.opacity = '1'; }, 280);
+            updateBg(src); el.style.opacity = '0'; clearTimeout(previewTimer);
+            previewTimer = setTimeout(function () { el.src = src; el.style.opacity = '1'; }, 280);
         }
-
         function showHover(src) {
-            const h = document.getElementById('configHover');
+            var h = document.getElementById('configHover');
             h.src = src; updateBg(src);
-            h.onload = () => { h.style.opacity = '1'; };
+            h.onload = function () { h.style.opacity = '1'; };
             if (h.complete && h.naturalWidth) h.style.opacity = '1';
         }
         function hideHover() {
-            const h = document.getElementById('configHover');
-            h.style.opacity = '0';
-            const p = document.getElementById('configPreview');
+            var h = document.getElementById('configHover'); h.style.opacity = '0';
+            var p = document.getElementById('configPreview');
             if (p.getAttribute('src')) updateBg(p.getAttribute('src'));
         }
-
         function setDesc(model, animate) {
-            const desc = document.getElementById('modelDesc');
+            var desc = document.getElementById('modelDesc');
             if (!desc || !model) return;
-            const apply = () => {
+            var apply = function () {
                 document.getElementById('descLabel').textContent = model.descLabel || '';
                 document.getElementById('descTitle').textContent = model.descTitle || '';
-                const body = document.getElementById('descBody');
-                const parts = (model.descBody || '').split('\n\n');
-                body.innerHTML = parts.map((p, i) =>
-                    '<span style="display:block' + (i < parts.length - 1 ? ';margin-bottom:14px' : '') + '">' + p + '</span>'
-                ).join('');
+                var body = document.getElementById('descBody');
+                var parts = (model.descBody || '').split('\n\n');
+                body.innerHTML = parts.map(function (p, i) {
+                    return '<span style="display:block' + (i < parts.length - 1 ? ';margin-bottom:14px' : '') + '">' + p + '</span>';
+                }).join('');
                 desc.classList.remove('fading');
             };
-            if (animate) {
-                desc.classList.add('fading');
-                setTimeout(apply, 240);
-            } else {
-                apply();
-            }
+            if (animate) { desc.classList.add('fading'); setTimeout(apply, 240); }
+            else apply();
         }
-
         function updateLabels() {
-            const price = (state.model ? state.model.price : 180)
-                + (state.cord ? state.cord.mod : 0)
-                + (state.hook ? state.hook.mod : 0);
+            var price = (state.model ? state.model.price : 180) + (state.cord ? state.cord.mod : 0) + (state.hook ? state.hook.mod : 0);
             document.getElementById('configPrice').textContent = '€' + price;
-            const names = [
-                state.model ? state.model.name : null,
-                state.sack ? 'Saco ' + state.sack.name : null,
-                state.cord ? 'Cuerda ' + state.cord.name : null,
-                state.template ? 'Plantilla ' + state.template.name : null,
-                state.hook ? 'Ganchos ' + state.hook.name : null
-            ].filter(Boolean);
+            var names = [state.model ? state.model.name : null, state.sack ? 'Saco ' + state.sack.name : null,
+            state.cord ? 'Cuerda ' + state.cord.name : null, state.template ? 'Plantilla ' + state.template.name : null,
+            state.hook ? 'Ganchos ' + state.hook.name : null].filter(Boolean);
             document.getElementById('configName').textContent = (names[names.length - 1] || '').toUpperCase();
         }
-
-        // ── STEP LOGIC ────────────────────────────
         function unlockStep(id) {
-            const el = document.getElementById('step-' + id);
-            if (!el) return;
+            var el = document.getElementById('step-' + id); if (!el) return;
             el.classList.remove('step-locked'); el.classList.add('step-unlocked');
-            const body = document.getElementById('body-' + id);
-            if (body) requestAnimationFrame(() => body.classList.remove('step-body-hidden'));
+            var body = document.getElementById('body-' + id);
+            if (body) requestAnimationFrame(function () { body.classList.remove('step-body-hidden'); });
         }
-        function collapseStep(id) {
-            const body = document.getElementById('body-' + id);
-            if (body) body.classList.add('step-body-hidden');
-        }
-        function markDone(id) {
-            const el = document.getElementById('step-' + id);
-            if (el) el.classList.add('step-done');
-            completed.add(id);
-        }
-
+        function collapseStep(id) { var b = document.getElementById('body-' + id); if (b) b.classList.add('step-body-hidden'); }
+        function markDone(id) { var el = document.getElementById('step-' + id); if (el) el.classList.add('step-done'); completed.add(id); }
         function choose(type, id) {
-            const key = { sack: 'sacks', cord: 'cords', template: 'templates', hook: 'hooks', model: 'models' }[type];
-            const item = config[key].find(x => x.id === id);
+            var key = { sack: 'sacks', cord: 'cords', template: 'templates', hook: 'hooks', model: 'models' }[type];
+            var item = config[key].find(function (x) { return x.id === id; });
             if (!item) return;
             state[type] = item;
             if (item.img) setPreview(item.img);
             if (type === 'model') setDesc(item, true);
             markDone(type); collapseStep(type);
-            const idx = STEP_ORDER.indexOf(type);
+            var idx = STEP_ORDER.indexOf(type);
             if (idx < STEP_ORDER.length - 1) {
-                const next = STEP_ORDER[idx + 1];
-                unlockStep(next);
-                setTimeout(() => {
-                    const el = document.getElementById('step-' + next);
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }, 350);
+                var next = STEP_ORDER[idx + 1]; unlockStep(next);
+                setTimeout(function () { var el = document.getElementById('step-' + next); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 350);
             }
             if (completed.size === STEP_ORDER.length) {
-                const w = document.getElementById('addToCartWrap');
+                var w = document.getElementById('addToCartWrap');
                 w.style.opacity = '1'; w.style.transform = 'translateY(0)'; w.style.pointerEvents = 'auto';
             }
             render(); updateLabels();
         }
-
-        // ── RENDER ────────────────────────────────
         function render() {
-            document.getElementById('modelOptions').innerHTML = config.models.map(m =>
-                '<button class="text-option ' + (state.model && state.model.id === m.id ? 'active' : '') + '" data-type="model" data-id="' + m.id + '" data-img="' + m.img + '">' +
-                '<span class="opt-dot"></span>' + m.name + '</button>'
-            ).join('');
-
-            document.getElementById('sackColors').innerHTML = config.sacks.map(s =>
-                '<div class="swatch-wrap ' + (state.sack && state.sack.id === s.id ? 'active' : '') + '" data-type="sack" data-id="' + s.id + '" data-img="' + s.img + '">' +
-                '<div class="swatch-circle ' + (s.id === 'blanco' ? 'swatch-white ' : '') + (state.sack && state.sack.id === s.id ? 'active' : '') + '" style="background:' + s.hex + ';"></div>' +
-                '<span class="swatch-label">' + s.name + '</span></div>'
-            ).join('');
-
-            document.getElementById('cordOptions').innerHTML = config.cords.map(c =>
-                '<button class="text-option ' + (state.cord && state.cord.id === c.id ? 'active' : '') + '" data-type="cord" data-id="' + c.id + '" data-img="' + c.img + '">' +
-                '<span class="opt-dot"></span>' + c.name + (c.mod > 0 ? ' <span style="font-size:10px;opacity:.6;">+€' + c.mod + '</span>' : '') + '</button>'
-            ).join('');
-
-            document.getElementById('templateColors').innerHTML = config.templates.map(t =>
-                '<div class="swatch-wrap ' + (state.template && state.template.id === t.id ? 'active' : '') + '" data-type="template" data-id="' + t.id + '" data-img="' + t.img + '">' +
-                '<div class="swatch-circle ' + (t.id === 'blanco' ? 'swatch-white ' : '') + (state.template && state.template.id === t.id ? 'active' : '') + '" style="background:' + t.hex + ';"></div>' +
-                '<span class="swatch-label">' + t.name + '</span></div>'
-            ).join('');
-
-            document.getElementById('hookOptions').innerHTML = config.hooks.map(h =>
-                '<button class="text-option ' + (state.hook && state.hook.id === h.id ? 'active' : '') + '" data-type="hook" data-id="' + h.id + '" data-img="' + h.img + '">' +
-                '<span class="opt-dot"></span>' + h.name + (h.mod > 0 ? ' <span style="font-size:10px;opacity:.6;">+€' + h.mod + '</span>' : '') + '</button>'
-            ).join('');
+            document.getElementById('modelOptions').innerHTML = config.models.map(function (m) {
+                return '<button class="text-option ' + (state.model && state.model.id === m.id ? 'active' : '') + '" data-type="model" data-id="' + m.id + '" data-img="' + m.img + '"><span class="opt-dot"></span>' + m.name + '</button>';
+            }).join('');
+            document.getElementById('sackColors').innerHTML = config.sacks.map(function (s) {
+                return '<div class="swatch-wrap ' + (state.sack && state.sack.id === s.id ? 'active' : '') + '" data-type="sack" data-id="' + s.id + '" data-img="' + s.img + '"><div class="swatch-circle ' + (s.id === 'blanco' ? 'swatch-white ' : '' + (state.sack && state.sack.id === s.id ? 'active' : '')) + '" style="background:' + s.hex + ';"></div><span class="swatch-label">' + s.name + '</span></div>';
+            }).join('');
+            document.getElementById('cordOptions').innerHTML = config.cords.map(function (c) {
+                return '<button class="text-option ' + (state.cord && state.cord.id === c.id ? 'active' : '') + '" data-type="cord" data-id="' + c.id + '" data-img="' + c.img + '"><span class="opt-dot"></span>' + c.name + (c.mod > 0 ? ' <span style="font-size:10px;opacity:.6;">+€' + c.mod + '</span>' : '') + '</button>';
+            }).join('');
+            document.getElementById('templateColors').innerHTML = config.templates.map(function (t) {
+                return '<div class="swatch-wrap ' + (state.template && state.template.id === t.id ? 'active' : '') + '" data-type="template" data-id="' + t.id + '" data-img="' + t.img + '"><div class="swatch-circle ' + (t.id === 'blanco' ? 'swatch-white ' : '' + (state.template && state.template.id === t.id ? 'active' : '')) + '" style="background:' + t.hex + ';"></div><span class="swatch-label">' + t.name + '</span></div>';
+            }).join('');
+            document.getElementById('hookOptions').innerHTML = config.hooks.map(function (h) {
+                return '<button class="text-option ' + (state.hook && state.hook.id === h.id ? 'active' : '') + '" data-type="hook" data-id="' + h.id + '" data-img="' + h.img + '"><span class="opt-dot"></span>' + h.name + (h.mod > 0 ? ' <span style="font-size:10px;opacity:.6;">+€' + h.mod + '</span>' : '') + '</button>';
+            }).join('');
         }
 
-        // ── EVENTS ────────────────────────────────
+        // ════════════════════════════════════════════════
+        // UNBOXING — canvas scroll animation
+        // ════════════════════════════════════════════════
+        (function () {
+            var UB_TOTAL = 121;
+            var UB_ASPECT = 1920 / 1080;
+            var UB_PANELS = [
+                { id: 'ubp1', i: 0.00, p: 0.10, o: 0.22 },
+                { id: 'ubp2', i: 0.22, p: 0.32, o: 0.46 },
+                { id: 'ubp3', i: 0.46, p: 0.57, o: 0.70 },
+                { id: 'ubp4', i: 0.70, p: 0.80, o: 0.90 },
+                { id: 'ubp5', i: 0.90, p: 0.95, o: 1.00 },
+            ];
+            var ubCv = document.getElementById('unboxCanvas');
+            var ubCtx = ubCv.getContext('2d');
+            var ubScene = document.getElementById('unboxScene');
+            var ubPFill = document.getElementById('unboxProgFill');
+            var ubHeader = document.getElementById('unboxHeader');
+            var ubCue = document.getElementById('unboxCue');
+            var ubDpr = Math.min(window.devicePixelRatio || 1, 2);
+            var ubCssW = 0, ubCssH = 0, ubImgs = [], ubLoaded = 0, ubCurIdx = 0, ubRaf = false, ubReady = false;
+
+            function ubSrc(i) { return 'assets/images/frame_' + String(i + 1).padStart(4, '0') + '.webp'; }
+
+            function ubSize() {
+                ubDpr = Math.min(window.devicePixelRatio || 1, 2);
+                var vw = window.innerWidth, vh = window.innerHeight;
+                if (vw / vh >= UB_ASPECT) { ubCssW = vw; ubCssH = Math.round(vw / UB_ASPECT); }
+                else { ubCssH = vh; ubCssW = Math.round(vh * UB_ASPECT); }
+                ubCv.style.width = ubCssW + 'px';
+                ubCv.style.height = ubCssH + 'px';
+                ubCv.width = Math.round(ubCssW * ubDpr);
+                ubCv.height = Math.round(ubCssH * ubDpr);
+                ubCtx.setTransform(ubDpr, 0, 0, ubDpr, 0, 0);
+                ubPaint(ubCurIdx);
+            }
+            function ubPaint(i) {
+                var img = ubImgs[i]; if (!img || !img.complete || !img.naturalWidth) return;
+                ubCtx.clearRect(0, 0, ubCssW, ubCssH);
+                ubCtx.drawImage(img, 0, 0, ubCssW, ubCssH);
+            }
+            function ubSched(i) {
+                ubCurIdx = i; if (ubRaf) return; ubRaf = true;
+                requestAnimationFrame(function () { ubRaf = false; ubPaint(ubCurIdx); });
+            }
+            function ubPanelOp(p, prog) {
+                if (prog <= p.i || prog >= p.o) return 0;
+                if (prog <= p.p) return (prog - p.i) / (p.p - p.i);
+                return 1 - (prog - p.p) / (p.o - p.p);
+            }
+            function ubScroll() {
+                if (!ubReady) return;
+                var sy = window.scrollY, sTop = ubScene.offsetTop, sH = ubScene.offsetHeight - window.innerHeight;
+                var prog = Math.max(0, Math.min(1, (sy - sTop) / sH));
+                // hide header/cue once user scrolls in
+                var inScene = sy > sTop - window.innerHeight * 0.5 && sy < sTop + sH;
+                if (ubHeader) ubHeader.classList.toggle('show', sy < sTop + 100);
+                if (ubCue) ubCue.classList.toggle('show', sy < sTop + 80);
+                ubSched(Math.round(prog * (UB_TOTAL - 1)));
+                ubPFill.style.width = (prog * 100) + '%';
+                UB_PANELS.forEach(function (p) {
+                    var el = document.getElementById(p.id); if (!el) return;
+                    var op = ubPanelOp(p, prog), dy = (1 - op) * 14;
+                    el.style.opacity = op;
+                    el.style.transform = el.classList.contains('C')
+                        ? 'translate(-50%,calc(-50% + ' + dy + 'px))'
+                        : 'translateY(calc(-50% + ' + dy + 'px))';
+                });
+            }
+            // preload non-blocking
+            for (var i = 0; i < UB_TOTAL; i++) {
+                (function (idx) {
+                    var img = new Image();
+                    img.onload = img.onerror = function () {
+                        ubLoaded++;
+                        if (ubLoaded === UB_TOTAL) {
+                            ubReady = true; ubSize();
+                            if (ubHeader) ubHeader.classList.add('show');
+                            if (ubCue) ubCue.classList.add('show');
+                        }
+                    };
+                    img.src = ubSrc(idx); ubImgs[idx] = img;
+                })(i);
+            }
+            ubSize();
+            window.addEventListener('scroll', ubScroll, { passive: true });
+            window.addEventListener('resize', function () { ubSize(); ubScroll(); });
+        })();
+
+        // ════════════════════════════════════════════════
+        // EVENTS & INIT
+        // ════════════════════════════════════════════════
         document.addEventListener('click', function (e) {
             var header = e.target.closest('[data-toggle]');
             if (header) {
-                var stepId = header.dataset.toggle;
-                var el = document.getElementById('step-' + stepId);
+                var stepId = header.dataset.toggle, el = document.getElementById('step-' + stepId);
                 if (el && el.classList.contains('step-unlocked')) {
                     var body = document.getElementById('body-' + stepId);
                     if (body) body.classList.toggle('step-body-hidden');
@@ -1239,7 +1519,6 @@
             var el = e.target.closest('[data-type]');
             if (el) choose(el.dataset.type, el.dataset.id);
         });
-
         document.addEventListener('mouseover', function (e) {
             var el = e.target.closest('[data-type][data-img]');
             if (el && el.dataset.img) showHover(el.dataset.img);
@@ -1247,36 +1526,24 @@
         document.addEventListener('mouseout', function (e) {
             if (e.target.closest('[data-type][data-img]')) hideHover();
         });
-
         document.getElementById('addToCartBtn').addEventListener('click', function () {
             var p = (state.model ? state.model.price : 180) + (state.cord ? state.cord.mod : 0) + (state.hook ? state.hook.mod : 0);
-            alert('¡Añadido al carrito!\n\nModelo: ' + (state.model ? state.model.name : '—') +
-                '\nSaco: ' + (state.sack ? state.sack.name : '—') +
-                '\nCuerda: ' + (state.cord ? state.cord.name : '—') +
-                '\nPlantilla: ' + (state.template ? state.template.name : '—') +
-                '\nGanchos: ' + (state.hook ? state.hook.name : '—') +
-                '\n\nTotal: €' + p);
+            alert('Añadido al carrito!\n\nModelo: ' + (state.model ? state.model.name : '—') + '\nSaco: ' + (state.sack ? state.sack.name : '—') + '\nCuerda: ' + (state.cord ? state.cord.name : '—') + '\nPlantilla: ' + (state.template ? state.template.name : '—') + '\nGanchos: ' + (state.hook ? state.hook.name : '—') + '\n\nTotal: €' + p);
         });
-
         document.getElementById('mobileMenuBtn').addEventListener('click', function () {
             document.getElementById('mobileMenu').classList.toggle('hidden');
         });
 
-        // ── NAV SCROLL ────────────────────────────
-        var mainNav = document.getElementById('mainNav');
-        var heroSec = document.getElementById('heroSection');
+        // nav scroll
+        var mainNav = document.getElementById('mainNav'), heroSec = document.getElementById('heroSection');
         function updateNav() {
             if (!heroSec) return;
-            if (heroSec.getBoundingClientRect().bottom <= 0) {
-                mainNav.classList.add('nav-solid');
-            } else {
-                mainNav.classList.remove('nav-solid');
-            }
+            mainNav.classList.toggle('nav-solid', heroSec.getBoundingClientRect().bottom <= 0);
         }
         window.addEventListener('scroll', updateNav, { passive: true });
         updateNav();
 
-        // ── SCROLL REVEAL ─────────────────────────
+        // scroll reveal
         function revealOnScroll() {
             document.querySelectorAll('.reveal').forEach(function (el) {
                 if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('active');
@@ -1285,20 +1552,18 @@
         window.addEventListener('scroll', revealOnScroll);
         window.addEventListener('load', revealOnScroll);
 
-        // ── DARK MODE ─────────────────────────────
-        var htmlEl = document.documentElement;
-        var toggleBtn = document.getElementById('darkToggle');
+        // dark mode
+        var htmlEl = document.documentElement, toggleBtn = document.getElementById('darkToggle');
         var saved = localStorage.getItem('theme');
         if (saved === 'dark') htmlEl.classList.add('dark');
         else if (saved === 'light') htmlEl.classList.remove('dark');
         else if (window.matchMedia('(prefers-color-scheme: dark)').matches) htmlEl.classList.add('dark');
-
         toggleBtn.addEventListener('click', function () {
             htmlEl.classList.toggle('dark');
             localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
         });
 
-        // ── INIT ──────────────────────────────────
+        // init configurator
         render();
         updateBg('assets/images/BOLSO%20GRIS%20TEST%205_1.JPG');
         setDesc(config.models[0], false);

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAYNOTOMIA — The Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Jost:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #080808;
+            --text: #ffffff;
+            --muted: #555550;
+            --dim: #242420;
+        }
+
+        html {
+            background: var(--bg);
+        }
+
+        body {
+            font-family: 'Jost', 'Futura', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--dim);
+        }
+
+        /* LOADER */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            transition: opacity .7s, visibility .7s;
+        }
+
+        #loader.gone {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #loader-logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .32em;
+            color: var(--text);
+        }
+
+        #loader-track {
+            width: 200px;
+            height: 1px;
+            background: var(--dim);
+            overflow: hidden;
+        }
+
+        #loader-fill {
+            height: 100%;
+            width: 0;
+            background: rgba(232, 230, 226, .5);
+            transition: width .06s linear;
+        }
+
+        #loader-label {
+            font-size: 9px;
+            letter-spacing: .42em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* NAV */
+        #nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            height: 64px;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background .5s, border-color .5s;
+            border-bottom: 1px solid transparent;
+        }
+
+        #nav.solid {
+            background: rgba(8, 8, 8, .94);
+            border-bottom-color: var(--dim);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .nav-logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .32em;
+            color: var(--text);
+            text-decoration: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: opacity .3s;
+        }
+
+        .nav-logo:hover {
+            opacity: .5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+
+        .nav-link {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--muted);
+            transition: color .3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.on {
+            color: var(--text);
+        }
+
+        /* PROGRESS */
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            z-index: 300;
+            pointer-events: none;
+        }
+
+        #prog-fill {
+            height: 100%;
+            width: 0;
+            background: rgba(232, 230, 226, .22);
+            transition: width .04s linear;
+        }
+
+        /* HERO */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .h-ey {
+            font-size: 10px;
+            letter-spacing: .44em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: up .9s .4s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        .h-ttl {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(4rem, 11vw, 10rem);
+            font-weight: 700;
+            letter-spacing: .04em;
+            color: var(--text);
+            line-height: .88;
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: up .9s .58s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        .h-sub {
+            font-size: clamp(.85rem, 2vw, 1.3rem);
+            font-weight: 200;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: rgba(232, 230, 226, .28);
+            opacity: 0;
+            animation: up .9s .72s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        .h-cue {
+            position: absolute;
+            bottom: 7vh;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: up .9s 1.1s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        .h-cue span {
+            font-size: 9px;
+            letter-spacing: .42em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .h-cue svg {
+            animation: bob 1.8s ease-in-out infinite;
+        }
+
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(6px)
+            }
+        }
+
+        /* SCROLL SCENE */
+        #scene {
+            height: 600vh;
+            position: relative;
+        }
+
+        #sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+        }
+
+        /* Canvas — sized by JS */
+        #cv {
+            display: block;
+        }
+
+        /* Vignette */
+        #vig {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background: radial-gradient(ellipse 84% 72% at 50% 50%, transparent 32%, rgba(8, 8, 8, .6) 100%);
+        }
+
+        /* PANELS */
+        .panel {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;
+            will-change: opacity, transform;
+            max-width: 300px;
+        }
+
+        .panel.L {
+            left: 6vw;
+            top: 50%;
+            transform: translateY(calc(-50% + 14px));
+        }
+
+        .panel.R {
+            right: 6vw;
+            top: 50%;
+            transform: translateY(calc(-50% + 14px));
+            text-align: right;
+        }
+
+        .panel.C {
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, calc(-50% + 14px));
+            text-align: center;
+            max-width: 580px;
+        }
+
+        .pr {
+            display: block;
+            width: 26px;
+            height: 1px;
+            background: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .panel.R .pr {
+            margin-left: auto;
+        }
+
+        .panel.C .pr {
+            margin: 0 auto 20px;
+        }
+
+        .pe {
+            display: block;
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: .38em;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 13px;
+        }
+
+        .pt {
+            font-size: clamp(1.25rem, 2.3vw, 2rem);
+            font-weight: 200;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text);
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .pb {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: .03em;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 1);
+        }
+
+        /* BELOW-SCENE */
+        .after {
+            background: var(--bg);
+        }
+
+        #facts {
+            border-top: 1px solid var(--dim);
+            border-bottom: 1px solid var(--dim);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .fact {
+            padding: 56px 44px;
+            border-right: 1px solid var(--dim);
+        }
+
+        .fact:last-child {
+            border-right: none;
+        }
+
+        .fn {
+            display: block;
+            font-size: clamp(2.6rem, 5vw, 4.5rem);
+            font-weight: 200;
+            color: var(--text);
+            letter-spacing: -.01em;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .fu {
+            display: block;
+            font-size: 10px;
+            letter-spacing: .26em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .fl {
+            font-size: 10px;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        #items {
+            padding: 112px 7vw;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .items-hd {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 60px;
+        }
+
+        .items-ey {
+            font-size: 10px;
+            letter-spacing: .36em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .items-tt {
+            font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+            font-weight: 200;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .ir {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 20px;
+            align-items: baseline;
+            padding: 22px 0;
+            border-top: 1px solid var(--dim);
+        }
+
+        .ir:last-child {
+            border-bottom: 1px solid var(--dim);
+        }
+
+        .in {
+            font-size: 10px;
+            letter-spacing: .28em;
+            color: var(--muted);
+        }
+
+        .iname {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .idesc {
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(232, 230, 226, .48);
+            letter-spacing: .03em;
+            line-height: 1.85;
+        }
+
+        #cta {
+            padding: 136px 7vw;
+            text-align: center;
+            border-top: 1px solid var(--dim);
+        }
+
+        .cta-ey {
+            font-size: 10px;
+            letter-spacing: .42em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 26px;
+        }
+
+        .cta-tt {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.2rem, 7vw, 7rem);
+            font-weight: 700;
+            letter-spacing: .04em;
+            color: var(--text);
+            line-height: .9;
+            margin-bottom: 52px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 16px 52px;
+            border: 1px solid rgba(232, 230, 226, .2);
+            color: var(--text);
+            transition: background .35s, color .35s, border-color .35s;
+        }
+
+        .cta-btn:hover {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        /* reveal helper */
+        .rv {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .rv.on {
+            opacity: 1;
+            transform: none;
+        }
+
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div id="loader-logo">KAYNOTOMIA</div>
+        <div id="loader-track">
+            <div id="loader-fill"></div>
+        </div>
+        <div id="loader-label">Loading — 0%</div>
+    </div>
+
+    <!-- Progress -->
+    <div id="prog">
+        <div id="prog-fill"></div>
+    </div>
+
+    <!-- Nav -->
+    <nav id="nav">
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Collections</a>
+            <a href="index.html#configurator" class="nav-link">Personalize</a>
+        </div>
+        <a href="index.html" class="nav-logo">KAYNOTOMIA</a>
+        <div class="nav-links">
+            <a href="about.html" class="nav-link">About</a>
+            <a href="unboxing.html" class="nav-link on">Experience</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" style="position:relative;">
+        <p class="h-ey">The Experience</p>
+        <h1 class="h-ttl">NIMBUS</h1>
+        <p class="h-sub">Every detail considered</p>
+        <div class="h-cue">
+            <span>Scroll to discover</span>
+            <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+                <path d="M7 1v18M1 13l6 6 6-6" stroke="rgba(232,230,226,.3)" stroke-width="1.2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Scroll scene -->
+    <div id="scene">
+        <div id="sticky">
+            <canvas id="cv"></canvas>
+            <div id="vig"></div>
+
+            <div class="panel L" id="p1">
+                <span class="pr"></span><span class="pe">01 — Packaging</span>
+                <h2 class="pt">Crafted<br>to impress</h2>
+                <p class="pb">A rigid matte-black box, debossed with the KAYNOTOMIA mark. First impressions are part of
+                    the design.</p>
+            </div>
+
+            <div class="panel R" id="p2">
+                <span class="pr"></span><span class="pe">02 — The reveal</span>
+                <h2 class="pt">Slow lift.<br>First look.</h2>
+                <p class="pb">Magnetic closure. Every millimetre of resistance intentional — anticipation is part of the
+                    experience.</p>
+            </div>
+
+            <div class="panel L" id="p3">
+                <span class="pr"></span><span class="pe">03 — The piece</span>
+                <h2 class="pt">Nimbus<br>3D printed</h2>
+                <p class="pb">Case fabricated layer by layer. Cloud-inspired silhouette. Rigid structure, featherlight
+                    presence.</p>
+            </div>
+
+            <div class="panel R" id="p4">
+                <span class="pr"></span><span class="pe">04 — Inside</span>
+                <h2 class="pt">Everything<br>included</h2>
+                <p class="pb">Handmade velvet sack. Interchangeable templates. Polished hardware. Branded keyring.
+                    Custom foam inlay.</p>
+            </div>
+
+            <div class="panel C" id="p5">
+                <span class="pr"></span><span class="pe">KAYNOTOMIA</span>
+                <h2 class="pt" style="font-size:clamp(1.5rem,3vw,2.6rem);">Not just a bag.<br>A complete world.</h2>
+                <p class="pb" style="max-width:440px;margin:0 auto;">From the moment you receive it to the moment you
+                    carry it — every touch point designed with intention.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facts -->
+    <section class="after">
+        <div id="facts">
+            <div class="fact rv"><span class="fn">14</span><span class="fu">cm height</span><span class="fl">Nimbus
+                    silhouette</span></div>
+            <div class="fact rv" style="transition-delay:.1s"><span class="fn">121</span><span
+                    class="fu">frames</span><span class="fl">Animated sequence</span></div>
+            <div class="fact rv" style="transition-delay:.2s"><span class="fn">3D</span><span
+                    class="fu">printed</span><span class="fl">Precision fabricated</span></div>
+        </div>
+    </section>
+
+    <!-- Items -->
+    <section class="after">
+        <div id="items">
+            <div class="items-hd rv">
+                <span class="items-ey">What's inside</span>
+                <h2 class="items-tt">Every element, designed.</h2>
+            </div>
+            <div class="ir rv" style="transition-delay:.05s">
+                <span class="in">01</span>
+                <div>
+                    <p class="iname">Nimbus Case</p>
+                    <p class="idesc">Precision 3D printed. Cloud-form silhouette. Available in Negro, Gris, and Blanco.
+                    </p>
+                </div>
+            </div>
+            <div class="ir rv" style="transition-delay:.1s">
+                <span class="in">02</span>
+                <div>
+                    <p class="iname">Velvet Sack</p>
+                    <p class="idesc">Handmade. Machine washable. Fully interchangeable — choose your colour.</p>
+                </div>
+            </div>
+            <div class="ir rv" style="transition-delay:.15s">
+                <span class="in">03</span>
+                <div>
+                    <p class="iname">Interchangeable Templates</p>
+                    <p class="idesc">Personalizable base plates in Blanco, Negro, Burdeos, and Lila. Snap in and out.
+                    </p>
+                </div>
+            </div>
+            <div class="ir rv" style="transition-delay:.2s">
+                <span class="in">04</span>
+                <div>
+                    <p class="iname">Hardware & Keyring</p>
+                    <p class="idesc">Polished chrome fittings. Branded KAYNOTOMIA llave ring. Packaged in custom foam.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+        <p class="cta-ey rv">Yours to own</p>
+        <h2 class="cta-tt rv" style="transition-delay:.1s">BUILD<br>YOURS</h2>
+        <a class="cta-btn rv" href="index.html#configurator" style="transition-delay:.2s">Personaliza Tu Nimbus</a>
+    </section>
+
+    <script>
+        (function () {
+
+            // ── constants (from ffprobe) ──
+            var TOTAL = 121;
+            var W_SRC = 1920;
+            var H_SRC = 1080;
+            var ASPECT = W_SRC / H_SRC;
+
+            // panel ranges  [progress-in, progress-peak, progress-out]
+            var PANELS = [
+                { id: 'p1', i: 0.00, p: 0.10, o: 0.22 },
+                { id: 'p2', i: 0.22, p: 0.32, o: 0.46 },
+                { id: 'p3', i: 0.46, p: 0.57, o: 0.70 },
+                { id: 'p4', i: 0.70, p: 0.80, o: 0.90 },
+                { id: 'p5', i: 0.90, p: 0.95, o: 1.00 },
+            ];
+
+            // ── DOM ──
+            var loader = document.getElementById('loader');
+            var ldFill = document.getElementById('loader-fill');
+            var ldLabel = document.getElementById('loader-label');
+            var cv = document.getElementById('cv');
+            var ctx = cv.getContext('2d');
+            var scene = document.getElementById('scene');
+            var hero = document.getElementById('hero');
+            var nav = document.getElementById('nav');
+            var progFill = document.getElementById('prog-fill');
+
+            // ── canvas state ──
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var cssW = 0, cssH = 0;
+
+            function sizeCanvas() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                var vw = window.innerWidth, vh = window.innerHeight;
+                if (vw / vh >= ASPECT) { cssW = vw; cssH = Math.round(vw / ASPECT); }
+                else { cssH = vh; cssW = Math.round(vh * ASPECT); }
+                cv.style.width = cssW + 'px';
+                cv.style.height = cssH + 'px';
+                cv.width = Math.round(cssW * dpr);
+                cv.height = Math.round(cssH * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                doPaint(curIdx);
+            }
+
+            // ── frames ──
+            var imgs = [];
+            var loaded = 0;
+            var curIdx = 0;
+            var rafPend = false;
+
+            function src(i) {
+                return 'assets/images/frame_' + String(i + 1).padStart(4, '0') + '.webp';
+            }
+
+            function doPaint(i) {
+                var img = imgs[i];
+                if (!img || !img.complete || !img.naturalWidth) return;
+                ctx.clearRect(0, 0, cssW, cssH);
+                ctx.drawImage(img, 0, 0, cssW, cssH);
+            }
+
+            function schedPaint(i) {
+                curIdx = i;
+                if (rafPend) return;
+                rafPend = true;
+                requestAnimationFrame(function () { rafPend = false; doPaint(curIdx); });
+            }
+
+            // ── preload ──
+            function preload() {
+                return new Promise(function (resolve) {
+                    for (var i = 0; i < TOTAL; i++) {
+                        (function (idx) {
+                            var img = new Image();
+                            img.onload = img.onerror = function () {
+                                loaded++;
+                                var pct = Math.round(loaded / TOTAL * 100);
+                                ldFill.style.width = pct + '%';
+                                ldLabel.textContent = 'Loading \u2014 ' + pct + '%';
+                                if (loaded === TOTAL) resolve();
+                            };
+                            img.src = src(idx);
+                            imgs[idx] = img;
+                        })(i);
+                    }
+                });
+            }
+
+            // ── panel opacity helper ──
+            function panelOp(panel, progress) {
+                if (progress <= panel.i || progress >= panel.o) return 0;
+                if (progress <= panel.p) return (progress - panel.i) / (panel.p - panel.i);
+                return 1 - (progress - panel.p) / (panel.o - panel.p);
+            }
+
+            // ── scroll ──
+            function onScroll() {
+                var sy = window.scrollY;
+                var sTop = scene.offsetTop;
+                var sH = scene.offsetHeight - window.innerHeight;
+                var prog = Math.max(0, Math.min(1, (sy - sTop) / sH));
+
+                // frame
+                schedPaint(Math.round(prog * (TOTAL - 1)));
+
+                // progress bar
+                progFill.style.width = (prog * 100) + '%';
+
+                // panels
+                PANELS.forEach(function (p) {
+                    var el = document.getElementById(p.id);
+                    if (!el) return;
+                    var op = panelOp(p, prog);
+                    var dy = (1 - op) * 14;
+                    el.style.opacity = op;
+                    if (el.classList.contains('L'))
+                        el.style.transform = 'translateY(calc(-50% + ' + dy + 'px))';
+                    else if (el.classList.contains('R'))
+                        el.style.transform = 'translateY(calc(-50% + ' + dy + 'px))';
+                    else
+                        el.style.transform = 'translate(-50%, calc(-50% + ' + dy + 'px))';
+                });
+
+                // nav
+                nav.classList.toggle('solid', hero.getBoundingClientRect().bottom <= 0);
+
+                // scroll-reveal
+                revealBelow();
+            }
+
+            // ── scroll reveal for below-scene content ──
+            function revealBelow() {
+                var thresh = window.innerHeight * 0.88;
+                document.querySelectorAll('.rv').forEach(function (el) {
+                    if (!el.classList.contains('on') && el.getBoundingClientRect().top < thresh)
+                        el.classList.add('on');
+                });
+            }
+
+            // ── boot ──
+            preload().then(function () {
+                loader.classList.add('gone');
+                sizeCanvas();
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', function () { sizeCanvas(); onScroll(); });
+                onScroll();
+            });
+
+        })();
+    </script>
+</body>
+
+</html>
