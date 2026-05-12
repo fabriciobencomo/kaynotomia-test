@@ -212,20 +212,171 @@
             background: var(--text);
         }
 
-        /* ── HERO ZOOM ────────────────────────────── */
-        @keyframes heroZoom {
-            from {
-                transform: scale(1.12)
+        /* ── HERO SLIDER ──────────────────────────── */
+        @keyframes heroKenBurns {
+            0% {
+                transform: scale(1.12);
             }
 
-            to {
-                transform: scale(1)
+            100% {
+                transform: scale(1);
             }
         }
 
-        #heroImg {
-            animation: heroZoom 2.2s cubic-bezier(.16, 1, .3, 1) both;
+        @keyframes heroKenBurnsActive {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.08);
+            }
+        }
+
+        #heroSlider {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s cubic-bezier(.4, 0, .2, 1);
+            will-change: opacity;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
             transform-origin: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-slide.active img {
+            animation: heroKenBurnsActive 8s linear forwards;
+        }
+
+        .hero-slide:first-child.active img {
+            animation: heroKenBurns 2.2s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        /* ── SLIDER ARROWS ────────────────────────── */
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 15;
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .35s;
+            opacity: 0;
+        }
+
+        #heroSection:hover .hero-arrow {
+            opacity: 1;
+        }
+
+        .hero-arrow:hover {
+            background: rgba(255, 255, 255, .2);
+            border-color: rgba(255, 255, 255, .35);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .hero-arrow-prev {
+            left: 24px;
+        }
+
+        .hero-arrow-next {
+            right: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-arrow {
+                width: 40px;
+                height: 40px;
+                opacity: 1;
+            }
+
+            .hero-arrow-prev {
+                left: 12px;
+            }
+
+            .hero-arrow-next {
+                right: 12px;
+            }
+        }
+
+        /* ── SLIDER DOTS ──────────────────────────── */
+        .hero-dots {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .hero-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .35);
+            border: none;
+            cursor: pointer;
+            transition: all .35s;
+            padding: 0;
+        }
+
+        .hero-dot.active {
+            background: #fff;
+            transform: scale(1.3);
+        }
+
+        .hero-dot:hover:not(.active) {
+            background: rgba(255, 255, 255, .6);
+        }
+
+        /* ── SLIDER PROGRESS BAR ─────────────────── */
+        .hero-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            z-index: 15;
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .hero-progress-fill {
+            height: 100%;
+            width: 0;
+            background: rgba(255, 255, 255, .5);
+            transition: width .05s linear;
+        }
+
+        .hero-progress-fill.reset {
+            transition: none;
+            width: 0;
         }
 
         @keyframes fadeUp {
@@ -882,6 +1033,38 @@
                 right: 4vw;
             }
         }
+
+        /* ── CONFIGURATOR RESPONSIVE ─────────────── */
+        @media (min-width: 1024px) {
+            .config-grid {
+                grid-template-columns: 1fr 1fr !important;
+                padding: 0 4rem 80px !important;
+                gap: 0 !important;
+            }
+
+            .config-left {
+                padding-right: 4rem !important;
+                border-right: 1px solid var(--border) !important;
+            }
+
+            .config-right {
+                padding-left: 4rem !important;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .config-left #imagePanelWrap {
+                aspect-ratio: 3/4 !important;
+            }
+
+            #modelDesc {
+                padding-top: 20px !important;
+            }
+
+            #modelDesc::before {
+                margin-bottom: 16px;
+            }
+        }
     </style>
 </head>
 
@@ -900,7 +1083,7 @@
                     <a href="#configurator" class="nav-link">Personalize</a>
                 </div>
                 <a href="#"
-                    class="nav-logo font-syncopate font-bold tracking-widest hover:opacity-60 transition-opacity absolute left-1/2 -translate-x-1/2">KAYNOTOMIA</a>
+                    class="nav-logo font-syncopate font-bold tracking-widest hover:opacity-60 transition-opacity absolute left-1/2 -translate-x-1/2 hidden lg:block">KAYNOTOMIA</a>
                 <div class="hidden lg:flex items-center gap-10">
                     <a href="about.html" class="nav-link">About</a>
                     <a href="#" class="nav-link">Contact</a>
@@ -948,11 +1131,33 @@
     <!-- ═══ HERO ══════════════════════════════════ -->
     <section id="heroSection" class="relative h-screen flex items-center justify-center overflow-hidden"
         style="background:var(--bg-subtle);">
-        <div class="absolute inset-0 overflow-hidden">
-            <img id="heroImg" src="assets/images/2.jpg" alt="KAYNOTOMIA Hero"
-                class="w-full h-full object-cover object-center">
+        <!-- Slider images (populated by JS from hero-slides.json) -->
+        <div id="heroSlider"></div>
+        <div class="absolute inset-0 bg-black/30" style="z-index:2;"></div>
+
+        <!-- Navigation arrows -->
+        <button class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Slide anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+            </svg>
+        </button>
+        <button class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Siguiente slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 6 15 12 9 18" />
+            </svg>
+        </button>
+
+        <!-- Dots -->
+        <div class="hero-dots" id="heroDots"></div>
+
+        <!-- Progress bar -->
+        <div class="hero-progress">
+            <div class="hero-progress-fill" id="heroProgressFill"></div>
         </div>
-        <div class="absolute inset-0 bg-black/30"></div>
+
+        <!-- Content overlay -->
         <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
             <p class="mb-6 animate-fade-up"
                 style="font-size:12px;letter-spacing:.38em;color:rgba(255,255,255,.85);font-weight:500;text-transform:uppercase;animation-delay:.3s;">
@@ -983,8 +1188,7 @@
                         Colección &nbsp;→</a>
                 </div>
                 <div class="reveal image-hover-zoom" style="animation-delay:.2s;">
-                    <img src="assets/images/BOLSO%20GRIS%20TEST%205_5.JPG" alt="KAYNOTOMIA Product"
-                        class="w-full h-auto">
+                    <img src="assets/images/section1.jpg" alt="KAYNOTOMIA Product" class="w-full h-auto">
                 </div>
             </div>
         </div>
@@ -1113,9 +1317,9 @@
                 Elige cada detalle de tu bolso</p>
         </div>
         <div class="config-grid"
-            style="display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:0 auto;padding:0 4rem 80px;">
-            <!-- LEFT -->
-            <div class="config-left" style="padding-right:4rem;border-right:1px solid var(--border);">
+            style="display:grid;grid-template-columns:1fr;max-width:1400px;margin:0 auto;padding:0 1.5rem 60px;gap:2rem;">
+            <!-- LEFT (image + description) -->
+            <div class="config-left" style="border-right:none;">
                 <div id="imagePanelWrap"
                     style="position:relative;overflow:hidden;background:#c9ccd0;transition:background .6s;border-radius:4px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;">
                     <img src="assets/images/BOLSO%20GRIS%20TEST%205_1.JPG" id="configPreview"
@@ -1144,7 +1348,7 @@
                 </div>
             </div>
             <!-- RIGHT -->
-            <div class="config-right reveal" style="padding-left:4rem;">
+            <div class="config-right reveal" style="padding-left:0;">
                 <div class="config-step step-unlocked" id="step-model">
                     <div class="step-node">
                         <div class="step-node-inner"></div><svg class="step-node-check" width="7" height="7"
@@ -1568,6 +1772,135 @@
         updateBg('assets/images/BOLSO%20GRIS%20TEST%205_1.JPG');
         setDesc(config.models[0], false);
         revealOnScroll();
+
+        // ── HERO SLIDER ──────────────────────────────
+        (function () {
+            var slider = document.getElementById('heroSlider');
+            var dotsContainer = document.getElementById('heroDots');
+            var progressFill = document.getElementById('heroProgressFill');
+            var slides = [];
+            var dots = [];
+            var current = 0;
+            var autoTimer = null;
+            var progressTimer = null;
+            var INTERVAL = 5000; // 5s per slide
+            var PROGRESS_STEP = 50; // update every 50ms
+            var progressElapsed = 0;
+            var paused = false;
+
+            function buildSlides(data) {
+                data.forEach(function (item, i) {
+                    // slide
+                    var div = document.createElement('div');
+                    div.className = 'hero-slide' + (i === 0 ? ' active' : '');
+                    var img = document.createElement('img');
+                    img.src = item.src;
+                    img.alt = item.alt;
+                    img.loading = (i === 0) ? 'eager' : 'lazy';
+                    div.appendChild(img);
+                    slider.appendChild(div);
+                    slides.push(div);
+
+                    // dot
+                    var dot = document.createElement('button');
+                    dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+                    dot.setAttribute('aria-label', 'Ir al slide ' + (i + 1));
+                    dot.addEventListener('click', function () { goToSlide(i); });
+                    dotsContainer.appendChild(dot);
+                    dots.push(dot);
+                });
+            }
+
+            function goToSlide(index) {
+                if (index === current || slides.length === 0) return;
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = index;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+                resetProgress();
+            }
+
+            function nextSlide() {
+                goToSlide((current + 1) % slides.length);
+            }
+
+            function prevSlide() {
+                goToSlide((current - 1 + slides.length) % slides.length);
+            }
+
+            function resetProgress() {
+                progressElapsed = 0;
+                progressFill.classList.add('reset');
+                void progressFill.offsetWidth; // force reflow
+                progressFill.classList.remove('reset');
+            }
+
+            function startAutoPlay() {
+                stopAutoPlay();
+                resetProgress();
+                progressTimer = setInterval(function () {
+                    if (paused) return;
+                    progressElapsed += PROGRESS_STEP;
+                    progressFill.style.width = Math.min((progressElapsed / INTERVAL) * 100, 100) + '%';
+                    if (progressElapsed >= INTERVAL) {
+                        nextSlide();
+                    }
+                }, PROGRESS_STEP);
+            }
+
+            function stopAutoPlay() {
+                clearInterval(progressTimer);
+                progressTimer = null;
+            }
+
+            // Navigation buttons
+            document.getElementById('heroPrev').addEventListener('click', function () {
+                prevSlide();
+                startAutoPlay();
+            });
+            document.getElementById('heroNext').addEventListener('click', function () {
+                nextSlide();
+                startAutoPlay();
+            });
+
+            // Pause on hover
+            var heroSectionEl = document.getElementById('heroSection');
+            heroSectionEl.addEventListener('mouseenter', function () { paused = true; });
+            heroSectionEl.addEventListener('mouseleave', function () { paused = false; });
+
+            // Keyboard
+            document.addEventListener('keydown', function (e) {
+                if (heroSectionEl.getBoundingClientRect().bottom <= 0) return;
+                if (e.key === 'ArrowLeft') { prevSlide(); startAutoPlay(); }
+                if (e.key === 'ArrowRight') { nextSlide(); startAutoPlay(); }
+            });
+
+            // Touch swipe
+            var touchStartX = 0;
+            heroSectionEl.addEventListener('touchstart', function (e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            heroSectionEl.addEventListener('touchend', function (e) {
+                var diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) nextSlide(); else prevSlide();
+                    startAutoPlay();
+                }
+            }, { passive: true });
+
+            // Fetch slides from JSON
+            fetch('hero-slides.json')
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    buildSlides(data);
+                    if (data.length > 1) startAutoPlay();
+                })
+                .catch(function (err) {
+                    console.warn('Hero slider: could not load hero-slides.json, using fallback.');
+                    buildSlides([{ src: 'assets/images/portadawebmodelo.jpg', alt: 'KAYNOTOMIA Hero' }]);
+                });
+        })();
     </script>
 </body>
 
